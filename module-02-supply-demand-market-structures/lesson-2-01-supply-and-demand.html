@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 2.01</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+</style>
+<style>
+    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+</style>
+<style>
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════
+
+     WHAT IT DOES
+       Adds a "Listen" player that reads the page aloud using the browser's
+       built-in Web Speech API (no accounts, no API keys, works offline once
+       the page is loaded). The paragraph currently being read is highlighted
+       in pale gold and scrolled into view. Works inside a Canvas iframe.
+
+     WHERE TO PASTE
+       Into any GitHub-hosted Optima lesson page (the full-HTML-document kind,
+       NOT Canvas RCE pages — the RCE strips <script>). Paste this whole block
+       just inside the body wrapper, right BEFORE the first content card.
+
+     OPTIONS
+       • Add  data-ra-skip  to any element the reader should NOT read
+         (e.g. the local preview banner, decorative text, answer keys).
+       • Add  data-readaloud-root  to one container to limit reading to it.
+         Default scope: the .canvas-frame wrapper, else <body>.
+
+     NOTES
+       • The player never reads itself, <button> labels, or hidden elements
+         (so unrevealed widget feedback stays unread until shown).
+       • If the browser has no speech voices, the player disables itself
+         with a friendly message instead of breaking the page.
+-->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 2</div>
+        <div style="font-size: 12px; color: #666;">Supply, Demand, and Market Structures</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 2.01</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Supply and Demand</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 2.01</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Supply and Demand</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">How do millions of separate decisions add up to a single market price?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Module 1 gave you the vocabulary of scarcity and choice. Module 2 puts that vocabulary to work on the mechanism that actually coordinates a market economy without anyone planning it centrally: <strong>supply and demand</strong>.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish a change in quantity demanded/supplied from a change in demand/supply itself.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> name the determinants that shift a demand curve or a supply curve.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain how markets move toward equilibrium after a shortage or surplus.</div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        
+    <div data-gl-box="1" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin: 0 0 20px 0;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-allocative-efficiency" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Allocative Efficiency</strong> <span style="color: #6b7a99; font-size: 14px;">/AL-uh-kay-tiv ih-FISH-un-see/</span><button class="gl-speak" type="button" data-say="allocative efficiency" aria-label="Hear how to say Allocative Efficiency" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Using resources to make the things people want most.</div></div>
+            <div id="g-complement" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Complement</strong> <span style="color: #6b7a99; font-size: 14px;">/KOM-plih-ment/</span><button class="gl-speak" type="button" data-say="complement" aria-label="Hear how to say Complement" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A good that is used together with another good.</div></div>
+            <div id="g-determinant-of-demand" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Determinant of Demand</strong> <span style="color: #6b7a99; font-size: 14px;">/dih-TUR-mih-nunt uv dih-MAND/</span><button class="gl-speak" type="button" data-say="determinant of demand" aria-label="Hear how to say Determinant of Demand" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A factor other than price, such as income or tastes, that shifts the whole demand curve.</div></div>
+            <div id="g-equilibrium" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Equilibrium</strong> <span style="color: #6b7a99; font-size: 14px;">/ee-kwuh-LIB-ree-um/</span><button class="gl-speak" type="button" data-say="equilibrium" aria-label="Hear how to say Equilibrium" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The price and quantity at which what buyers want to buy matches what sellers want to sell.</div></div>
+            <div id="g-gdp" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">GDP</strong> <span style="color: #6b7a99; font-size: 14px;">/jee-dee-PEE/</span><button class="gl-speak" type="button" data-say="gross domestic product" aria-label="Hear how to say GDP" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Gross domestic product: the total value of all goods and services a country produces in a period of time.</div></div>
+            <div id="g-inflation" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Inflation</strong> <span style="color: #6b7a99; font-size: 14px;">/in-FLAY-shun/</span><button class="gl-speak" type="button" data-say="inflation" aria-label="Hear how to say Inflation" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A general rise in prices over time, which means each dollar buys less.</div></div>
+            <div id="g-productive-efficiency" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Productive Efficiency</strong> <span style="color: #6b7a99; font-size: 14px;">/pruh-DUK-tiv ih-FISH-un-see/</span><button class="gl-speak" type="button" data-say="productive efficiency" aria-label="Hear how to say Productive Efficiency" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Making something at the lowest possible cost.</div></div>
+            <div id="g-quantity-demanded" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Quantity Demanded</strong> <span style="color: #6b7a99; font-size: 14px;">/KWON-tih-tee dih-MAN-did/</span><button class="gl-speak" type="button" data-say="quantity demanded" aria-label="Hear how to say Quantity Demanded" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">How much of a good buyers are willing and able to buy at one particular price.</div></div>
+            <div id="g-substitute" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Substitute</strong> <span style="color: #6b7a99; font-size: 14px;">/SUB-stih-toot/</span><button class="gl-speak" type="button" data-say="substitute" aria-label="Hear how to say Substitute" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A good that can take the place of another good.</div></div>
+    </div>
+<!-- gl-added-m1-m5 -->
+<div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; MOVEMENT ALONG A CURVE VS. A SHIFT OF THE CURVE</div>
+
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">When your favorite item goes on sale, do you tend to buy more of it right away? (No wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="That's a change in quantity demanded &mdash; the price dropped, so you moved along your own demand curve. Nothing about your underlying preferences changed.">&#128176; Yes, I stock up</button>
+                <button data-response="Fair &mdash; a lower price doesn't guarantee more purchases if your own needs or preferences haven't changed. That distinction is exactly what this lesson is about.">&#129335; Not really</button>
+                <button data-response="That's worth noticing: it depends on the item. Economists ask the same question about markets as a whole, which is why they separate quantity demanded from demand itself.">&#129300; Depends on the item</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Supply, Demand, and the Price That Balances Them</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>Supply</strong> is producers' willingness and ability to offer a good at different prices; <strong>demand</strong> is consumers' willingness and ability to buy it at different prices. Neither operates alone: supply decisions anticipate demand, and demand responds to what is available and at what price. Price is the signal that keeps the two in conversation &mdash; rising prices tell producers "make more," falling prices tell them "make less," while doing the opposite for how much consumers are willing to buy.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Quantity Demanded vs. Demand Itself</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A change in <strong><a class="gl" href="#g-quantity-demanded" title="quantity demanded: How much of a good buyers are willing and able to buy at one particular price. (/KWON-tih-tee dih-MAN-did/)">quantity demanded</a></strong> is movement along the existing <strong>demand curve</strong>, caused only by a change in the good's own price &mdash; coffee drops from $3 to $2 and people buy more of it, full stop. A change in <strong>demand</strong> is a shift of the entire curve, caused by a <strong><a class="gl" href="#g-determinant-of-demand" title="determinant of demand: A factor other than price, such as income or tastes, that shifts the whole demand curve. (/dih-TUR-mih-nunt uv dih-MAND/)">determinant of demand</a></strong> other than price: income, tastes, expectations, population, or the price of a <strong><a class="gl" href="#g-substitute" title="substitute: A good that can take the place of another good. (/SUB-stih-toot/)">substitute</a></strong> or <strong><a class="gl" href="#g-complement" title="complement: A good that is used together with another good. (/KOM-plih-ment/)">complement</a></strong>. Rising income shifts the whole curve right (more bought at every price); a trendy new competitor product can shift it left. A business that misreads a demand shift as a price problem, or vice versa, will pick the wrong fix.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; SORT IT &middot; ALONG THE CURVE OR A SHIFT?</div>
+            <div class="widget-question">For each event, decide whether it moves buyers along the existing demand curve or shifts the whole curve.</div>
+
+            <div class="widget-row" data-correct="0" data-fb="Yes. A change in the good's own price moves buyers along the same curve." data-hint="Is the change coming from the good's own price, or from something else?">
+                <div class="widget-row-prompt">1. Coffee drops from $3 to $2, and people buy more of it.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Movement along the curve</button>
+                    <button data-choice="1">Shift of the whole curve</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Right. Income is a determinant of demand. More is bought at every price, so the whole curve shifts right." data-hint="The price did not change. Something else did, and it affects every price.">
+                <div class="widget-row-prompt">2. Incomes rise across the city, so people buy more of the good at every price.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Movement along the curve</button>
+                    <button data-choice="1">Shift of the whole curve</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Yes. The good's own price changed, so buyers move along the curve to a smaller quantity." data-hint="Which thing changed: the good's own price, or something behind demand?">
+                <div class="widget-row-prompt">3. A store raises the price of a sandwich, and fewer sandwiches sell.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Shift of the whole curve</button>
+                    <button data-choice="1">Movement along the curve</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="0" data-fb="Right. A new substitute changes tastes and choices, so the whole curve shifts left." data-hint="Fewer people want it at every price. Is that a move along the curve or a new curve?">
+                <div class="widget-row-prompt">4. A trendy new competing product appears, and fewer people want this one at any price.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Shift of the whole curve</button>
+                    <button data-choice="1">Movement along the curve</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+<!-- ow-added-m1-m5 -->
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Quantity Supplied vs. Supply Itself</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The same logic applies to producers. A change in <strong>quantity supplied</strong> is movement along the existing supply curve from a price change alone &mdash; wheat prices rise, so farmers plant more <strong>acreage</strong>. A change in <strong>supply</strong> is a shift of the whole curve from a <strong>determinant of supply</strong>: technology, production costs, government policy, or a <strong>negative shock</strong> like drought. New farm technology shifts supply right (more at every price); a drought or a new tax shifts it left, a <strong>contraction</strong> in what producers can offer regardless of price.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Equilibrium: Where the Market Settles</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong><a class="gl" href="#g-equilibrium" title="equilibrium: The price and quantity at which what buyers want to buy matches what sellers want to sell. (/ee-kwuh-LIB-ree-um/)">Equilibrium</a></strong> is the price and quantity where what buyers want to buy exactly matches what sellers want to sell &mdash; no built-in pressure to move. Markets rarely sit still there for long: a <strong>shortage</strong> (<a class="gl" href="#g-quantity-demanded" title="quantity demanded: How much of a good buyers are willing and able to buy at one particular price. (/KWON-tih-tee dih-MAN-did/)"><strong>quantity demanded</strong></a> exceeds quantity supplied) pushes prices up, which both discourages some buyers and rewards producers for expanding output. A <strong>surplus</strong> (quantity supplied exceeds <a class="gl" href="#g-quantity-demanded" title="quantity demanded: How much of a good buyers are willing and able to buy at one particular price. (/KWON-tih-tee dih-MAN-did/)"><strong>quantity demanded</strong></a>, risking <strong>overstocking</strong>) pushes prices down, clearing unsold inventory while discouraging overproduction. This is what makes supply and demand <strong>disequilibrium</strong> self-correcting &mdash; no central planner has to intervene for the market to find its way back toward balance.</p>
+
+        <div class="optima-widget ow-slider">
+            <div class="widget-kicker">&#9889; TRY IT &middot; FIND EQUILIBRIUM</div>
+            <div class="widget-question">Drag the slider to set a market price for a good. Watch what happens to the gap between quantity supplied and quantity demanded.</div>
+            <input type="range" min="1" max="10" value="5" step="1" id="eq-slider" style="width:100%;" />
+            <div style="font-size:16px;color:#0E1C42;margin-top:10px;">Price level: <output id="eq-slider-out"></output></div>
+            <div id="eq-slider-msg" style="font-size:15px;color:#1a2340;margin-top:8px;line-height:1.5;"></div>
+            <script>
+            (function () {
+                var s = document.getElementById('eq-slider'), o = document.getElementById('eq-slider-out'), m = document.getElementById('eq-slider-msg');
+                function render() {
+                    var v = parseInt(s.value, 10);
+                    o.textContent = v;
+                    if (v <= 3) { m.textContent = 'Price is low: quantity demanded is high but quantity supplied is low. That gap is a shortage — expect upward pressure on price.'; }
+                    else if (v >= 8) { m.textContent = 'Price is high: quantity supplied is high but quantity demanded is low. That gap is a surplus — expect downward pressure on price.'; }
+                    else { m.textContent = 'Price is near the middle of the range: quantity demanded and quantity supplied are close to matching — this is close to equilibrium.'; }
+                }
+                s.addEventListener('input', render); render();
+            })();
+            </script>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; KEY VOCABULARY</div>
+        <p style="font-size: 16px; color: #1a2340; line-height: 1.7; margin: 0;">
+        <strong>Supply</strong> &mdash; producers' willingness and ability to offer goods and services for sale at different prices.<br>
+        <strong>Demand</strong> &mdash; consumers' willingness and ability to purchase goods and services at various prices.<br>
+        <strong>Price</strong> &mdash; the amount of money required to buy a good or service in the market.<br>
+        <strong>Inventory</strong> &mdash; the stock of goods or materials a business has on hand for sale or production.<br>
+        <strong>Substitutes</strong> &mdash; products that can replace each other; a price rise in one raises demand for the other.<br>
+        <strong>Quantity Demanded / Quantity Supplied</strong> &mdash; the specific amount consumers will buy, or producers will sell, at a particular price.<br>
+        <strong>Demand Curve</strong> &mdash; a graph showing the relationship between price and quantity demanded.<br>
+        <strong>Price Point</strong> &mdash; a specific price at which a product is offered for sale.<br>
+        <strong>Determinants of Demand / Supply</strong> &mdash; non-price factors that shift the demand or supply curve.<br>
+        <strong>Complements</strong> &mdash; goods used together; a price rise in one decreases demand for the other.<br>
+        <strong>Diversify</strong> &mdash; to expand into new products, markets, or strategies to reduce risk.<br>
+        <strong>Cyclical</strong> &mdash; changes in economic activity that follow regular periods of growth and decline.<br>
+        <strong>Acreage</strong> &mdash; the amount of land used for a specific type of agricultural production.<br>
+        <strong>Negative Shock</strong> &mdash; an unexpected event that reduces supply, demand, or overall economic performance.<br>
+        <strong>Contraction</strong> &mdash; a decrease in economic activity, production, or supply.<br>
+        <strong>Equilibrium / Equilibrium Price</strong> &mdash; the condition, and the price, at which quantity demanded equals quantity supplied.<br>
+        <strong>Surplus / Shortage</strong> &mdash; quantity supplied exceeding quantity demanded, or the reverse, at a given price.<br>
+        <strong>Overstocking</strong> &mdash; holding more inventory than needed to meet demand.<br>
+        <strong>Outmigration</strong> &mdash; the movement of people leaving a region, which can reduce local demand.<br>
+        <strong>Disequilibrium</strong> &mdash; a state in which supply and demand are not balanced.
+        </p>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 2.01 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on supply, demand, and equilibrium.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; CARRY THIS FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Next time a price changes around you, ask whether it's a movement along a curve or a shift of the curve itself. Next lesson looks at how the number of sellers in a market changes this whole picture.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 2.01 &middot; Supply and Demand</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var rw = reset.closest('.ow-select');
+      if (rw) {
+        rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+        rw.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      }
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (!sBtn) return;
+    var row = sBtn.closest('.widget-row');
+    var right = sBtn.dataset.choice === row.dataset.correct;
+    row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+    sBtn.classList.add(right ? 'correct' : 'incorrect');
+    var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+    rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+    rf.textContent = right ? (row.dataset.fb || 'Right.') : (row.dataset.hint || 'Not quite. Try again.');
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (!say) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  });
+})();
+</script>
+</body>
+</html>

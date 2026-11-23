@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 8.02</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button.right { background: #E6F4EA; border-color: #2E7D4F; color: #14432a; }
+    .widget-options button.wrong { background: #FBEAEA; border-color: #B84A4A; color: #5c1b1b; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+    .ow-row { padding: 12px 0; border-top: 1px solid #C5DCE5; }
+    .ow-row:first-of-type { border-top: none; }
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .flip-grid { grid-template-columns: 1fr; } }
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+    details.ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    details.ow-reveal summary { cursor: pointer; font-size: 16px; color: #0E1C42; }
+    .ow-chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0; }
+    .ow-chain .step { flex: 1; min-width: 150px; background: #EEF1F8; border: 1px solid #D0D9E8; border-top: 4px solid #0E1C42; border-radius: 6px; padding: 10px 12px; font-size: 14px; color: #1a2340; line-height: 1.5; }
+    .ow-chain .arrow { align-self: center; color: #C7922C; font-size: 20px; }
+    .ow-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .ow-stats .stat { flex: 1; min-width: 150px; background: #FDF3E3; border: 1px solid #E8D2A6; border-radius: 8px; padding: 12px 14px; text-align: center; }
+    .ow-stats .big { font-size: 28px; color: #0E1C42; line-height: 1.1; }
+    .ow-stats .lbl { font-size: 13px; color: #4a5575; margin-top: 4px; line-height: 1.4; }
+    table.ow-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; color: #1a2340; }
+    table.ow-table th { background: #0E1C42; color: #FFFFFF; text-align: left; padding: 9px 12px; font-size: 14px; font-weight: normal; }
+    table.ow-table td { border: 1px solid #D0D9E8; padding: 9px 12px; vertical-align: top; line-height: 1.5; }
+    table.ow-table tr:nth-child(even) td { background: #F7F9FC; }
+
+    .ow-lab { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 5px solid #C7922C; border-radius: 8px; padding: 14px 16px; margin: 18px 0; }
+    .ow-lab .lab-kicker { font-size: 11px; color: #9a6a12; margin-bottom: 8px; letter-spacing: 0.4px; }
+    .ow-lab .lab-ask { font-size: 16px; color: #1a2340; line-height: 1.55; margin: 0 0 10px 0; }
+    .ow-lab iframe { width: 100%; height: 760px; border: 0; border-radius: 6px; display: block; background: #FFFFFF; }
+</style>
+
+</head>
+<body>
+<div class="canvas-frame">
+
+
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 8</div>
+        <div style="font-size: 12px; color: #666;">Personal Finance and the Price of Money</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 8.02</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Fractional-Reserve Banking and How the Fed Sets Interest Rates</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 8.02</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Fractional-Reserve Banking, Monetary Policy, and How the Fed Sets Interest Rates</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">When you deposit your money in a bank, where does it go, and who decides what it costs to borrow it back?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">You have learned that banks lend out your deposits, and that the Federal Reserve steers interest rates. This lesson connects the two. You will see how a bank can lend most of what you put in, how that creates risk and money at the same time, and how a vote in Washington reaches the cost of your own loan.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;"><div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div><div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain how <strong><a class="gl" href="#g-fractional-reserve-banking" title="Fractional-Reserve Banking: A system in which banks keep only a fraction of deposits as reserves and lend out the rest. (/FRAK-shuh-nul rih-ZURV BANK-ing/)"><strong>fractional-reserve banking</strong></a></strong> lets banks lend deposits, and why it makes bank runs possible.</div></div><div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;"><div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div><div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> describe how the Fed uses its <strong><a class="gl" href="#g-target-range" title="Target Range: The span of interest rates, such as 1/4 to 1/2 percent, that the Fed aims to keep the federal funds rate within. (/TAR-get raynj/)"><strong>target range</strong></a></strong> and other tools to move interest rates, and read the Federal <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>Reserve</strong></a>'s own statement announcing a rate decision.</div></div><div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 0px;"><div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div><div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> trace a rate decision to the monthly payment on a loan, using real numbers.</div></div>
+    </div>
+
+    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-benchmark" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Benchmark</strong> <span style="color: #6b7a99; font-size: 14px;">/BENCH-mark/</span><button class="gl-speak" type="button" data-say="benchmark" aria-label="Hear how to say Benchmark" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A standard that other things are measured against. A benchmark interest rate is a rate that other rates are compared with.</div></div><div id="g-fomc" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">FOMC</strong> <span style="color: #6b7a99; font-size: 14px;">/eff-oh-em-SEE/</span><button class="gl-speak" type="button" data-say="F O M C" aria-label="Hear how to say FOMC" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The Federal Open Market Committee. This group inside the Federal Reserve meets about eight times a year and votes on the target range for the federal funds rate.</div></div><div id="g-fractional-reserve-banking" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Fractional-Reserve Banking</strong> <span style="color: #6b7a99; font-size: 14px;">/FRAK-shuh-nul rih-ZURV BANK-ing/</span><button class="gl-speak" type="button" data-say="fractional reserve banking" aria-label="Hear how to say Fractional-Reserve Banking" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A system in which banks keep only a fraction of deposits as reserves and lend out the rest.</div></div><div id="g-reserves" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Reserves</strong> <span style="color: #6b7a99; font-size: 14px;">/rih-ZURVZ/</span><button class="gl-speak" type="button" data-say="reserves" aria-label="Hear how to say Reserves" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out.</div></div><div id="g-target-range" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Target Range</strong> <span style="color: #6b7a99; font-size: 14px;">/TAR-get raynj/</span><button class="gl-speak" type="button" data-say="target range" aria-label="Hear how to say Target Range" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The span of interest rates, such as 1/4 to 1/2 percent, that the Fed aims to keep the federal funds rate within.</div></div><div id="g-treasury-security" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Treasury Security</strong> <span style="color: #6b7a99; font-size: 14px;">/TREZH-uh-ree sih-KYOOR-ih-tee/</span><button class="gl-speak" type="button" data-say="treasury security" aria-label="Hear how to say Treasury Security" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A loan to the U.S. government. You hand over money now, and the government promises to pay it back, usually with interest.</div></div>
+    </div>
+
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;"><div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127974; PART 1 &middot; WHERE YOUR DEPOSIT GOES</div><div class="optima-widget ow-reflect"><div class="widget-kicker">&#9889; QUICK CHECK-IN</div><div class="widget-question">You put $1,000 in a bank. If every customer asked for their money back on the same day, could the bank hand it all over? (No wrong answer. You may change your mind.)</div><div class="widget-options"><button data-response="That is what many people assume. The lesson will show where the money actually is, and why that is both useful and risky.">&#9989; Yes, the money is all sitting there</button><button data-response="You are on the right track. Banks lend out most deposits, and that is how they earn money. It is also why this matters.">&#10060; No, most of it is lent out</button><button data-response="Partly true. All banks work on a similar plan, and the details differ. Keep reading.">&#129300; It depends on the bank</button></div><div class="widget-feedback"></div><button class="widget-reset">Reset</button></div><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A bank is a middleman. Savers give it money, and borrowers pay it interest to use that money. The bank earns the difference. For that to work, it cannot leave your $1,000 sitting in a vault. It keeps a small part as <strong><a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a></strong>, money on hand or at the Federal <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>Reserve</strong></a> for daily withdrawals, and lends out most of the rest. That arrangement is called <strong><a class="gl" href="#g-fractional-reserve-banking" title="Fractional-Reserve Banking: A system in which banks keep only a fraction of deposits as reserves and lend out the rest. (/FRAK-shuh-nul rih-ZURV BANK-ing/)"><strong>fractional-reserve banking</strong></a></strong>, because only a fraction of deposits is held back.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">It is a good bargain for most people. A saver gets a safe place for money and some interest. A family gets a mortgage. A baker gets a loan for an oven. Without lending, those deposits would just sit still. But the arrangement has a built-in weakness. A bank can pay back depositors who ask for money on a normal day. It cannot pay all of them at once, because most of the money is out in loans.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Notice how much rests on trust. You trust the bank to be careful with money that is yours. The bank trusts borrowers to repay. Everyone trusts that everyone else will not panic. That chain of promises is why banks are among the most carefully regulated businesses in the economy. It also explains why a banker who lends carelessly is doing more than making a bad business choice. They are failing in a duty of stewardship toward their depositors.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">You saw this in Lesson 6.02. When people fear a bank will fail, they hurry to withdraw their money. That is a bank run, and it can ruin a healthy bank, since even a sound bank cannot turn loans back into cash in an afternoon. Part of the answer was deposit insurance, created by the FDIC in 1933, which protects insured deposits up to a limit. If you know your money is safe, you have much less reason to run.</p></div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;"><div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128260; PART 2 &middot; HOW LENDING CREATES MONEY, AND WHAT CHANGED IN 2020</div><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Here is the textbook story, with a made-up <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserve</strong></a> ratio of 10 percent. You deposit $1,000. The bank keeps $100 and lends $900 to a borrower. The borrower spends it, and the seller puts it in a bank. That bank keeps $90 and lends $810. The cycle goes on, and each round adds new deposits.</p><table class="ow-table"><tr><th>Round</th><th>New deposit</th><th>Total deposits so far</th></tr><tr><td>1</td><td>$1,000.00</td><td>$1,000.00</td></tr><tr><td>2</td><td>$900.00</td><td>$1,900.00</td></tr><tr><td>3</td><td>$810.00</td><td>$2,710.00</td></tr><tr><td>4</td><td>$729.00</td><td>$3,439.00</td></tr><tr><td>5</td><td>$656.10</td><td>$4,095.10</td></tr><tr><td>10</td><td>$387.42</td><td>$6,513.22</td></tr></table><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Each round is 90 percent of the one before, so the total keeps growing but at a slowing pace. In the limit, a $1,000 deposit supports up to $10,000 in total deposits, which is $1,000 divided by 0.10. The lesson economists draw is that lending creates money. The new deposits are real spending power that did not exist before the loans were made.</p><details class="ow-reveal"><summary>Try this in your notebook before you click: if the <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserve</strong></a> ratio were 20 percent instead of 10 percent, what is the most that a $1,000 deposit could support?</summary><div style="font-size: 16px; color: #1a2340; line-height: 1.6; margin-top: 10px;">1,000 divided by 0.20 is $5,000. A higher <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserve</strong></a> ratio holds back more of each deposit, so each round of lending is smaller and the total is lower.</div></details><div class="ow-lab"><div class="lab-kicker">&#129514; LAB &middot; HOW LENDING CREATES MONEY</div><p class="lab-ask">Check the table above against the lab, then lower the reserve ratio. Predict first: does the limit go up or down, and by how much?</p><iframe class="ow-lab-frame" src="../widgets/deposit-expansion.html" title="How Lending Creates Money" loading="lazy"></iframe></div>
+<div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 14px 20px; margin: 16px 0;"><div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128161; REMEMBER FROM MODULE 3</div><div style="font-size: 16px; color: #1a2340; line-height: 1.6;">In Module 3, you met <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserve</strong></a> requirements as one of the Fed's tools. Here is where that tool stands today. On March 15, 2020, the Fed's Board announced that it was reducing <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserve</strong></a> requirement ratios to zero percent, effective March 26, 2020. In the Board's words, this followed "the shift to an ample <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a> regime." So today the law does not set a minimum fraction that banks must hold. The textbook story above still shows how lending creates deposits, but it is not the rule that limits banks now.</div></div><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">If a required ratio no longer holds lending back, what does? Economists point to several things. Banks must meet capital rules that require them to hold enough of their own money to absorb losses. Banks must also find borrowers who will take loans, and they must judge who will repay. And the Fed's own rate decisions change what lending costs. That last piece is the subject of the rest of the lesson.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Some people ask why banks do not simply hold every dollar of deposits in <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserve</strong></a> and avoid runs altogether. They could. Such a bank would be safe, but it would also be a warehouse, not a lender. It could not fund a mortgage or a new oven, and it would have to charge depositors fees to stay in business. Fractional <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a> are a tradeoff: you give up some safety to get lending, and you add deposit insurance and regulation to hold the risk in check. Economists argue about where the best balance lies.</p><div class="optima-widget ow-check"><div class="widget-kicker">&#9889; CHECK YOUR UNDERSTANDING</div><div class="ow-row" data-correct="1" data-fb="Correct. Because only a fraction is held as reserves, a rush of withdrawals can outrun what the bank can pay quickly." data-hint="Not quite. Reread the last paragraph of Part 1 and think about where the rest of the money is."><div class="widget-question">Why can a healthy bank still be hurt by a bank run?</div><div class="widget-options"><button data-i="0">It keeps all deposits in the vault</button><button data-i="1">Most deposits are lent out and cannot be turned into cash right away</button><button data-i="2">It never makes loans</button><button data-i="3">Its customers are always dishonest</button></div><div class="widget-feedback"></div></div><div class="ow-row" data-correct="3" data-fb="Yes. 1,000 divided by 0.10 equals 10,000." data-hint="Not quite. Divide the deposit by the reserve ratio, written as a decimal."><div class="widget-question">In the 10 percent example, what is the most that a $1,000 deposit can support in total deposits?</div><div class="widget-options"><button data-i="0">$1,100</button><button data-i="1">$5,000</button><button data-i="2">$9,000</button><button data-i="3">$10,000</button></div><div class="widget-feedback"></div></div><button class="widget-reset">Reset</button></div></div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;"><div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128220; PART 3 &middot; HOW THE FED SETS THE PRICE OF MONEY</div><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Money, like anything else, has a price: the interest rate. The Federal <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>Reserve</strong></a> cannot set every rate in the economy. But it sets one at the center, and the rest respond. The rate is the federal funds rate, which is what banks charge each other for overnight loans of <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a>. You learned in Module 3 that it ripples out to other rates. The committee that decides is the <strong><a class="gl" href="#g-fomc" title="FOMC: The Federal Open Market Committee. This group inside the Federal Reserve meets about eight times a year and votes on the target range for the federal funds rate. (/eff-oh-em-SEE/)"><strong>FOMC</strong></a></strong>, the Federal Open Market Committee. It votes on a <strong><a class="gl" href="#g-target-range" title="Target Range: The span of interest rates, such as 1/4 to 1/2 percent, that the Fed aims to keep the federal funds rate within. (/TAR-get raynj/)"><strong>target range</strong></a></strong>, such as 1/4 to 1/2 percent, and the Fed uses its tools to keep the actual rate inside that range.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Two tools do most of the work today. The first is open market operations: buying or selling <a class="gl" href="#g-treasury-security" title="Treasury Security: A loan to the U.S. government. You hand over money now, and the government promises to pay it back, usually with interest. (/TREZH-uh-ree sih-KYOOR-ih-tee/)"><strong>Treasury securities</strong></a>, which you studied last lesson. The second is the interest the Fed pays banks on the <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a> they keep at the Fed. A bank has little reason to lend <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a> to another bank for less than the Fed pays it to leave them there, so that rate acts as a floor. When the Fed raises it, other short-term rates tend to follow.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Congress gave the Fed two main goals, often called its dual mandate: maximum employment and stable prices. In Module 3 you learned that the Fed aims for inflation of about 2 percent a year. The two goals can pull against each other. Lowering rates helps employment by making borrowing cheaper, but it can push prices up. Raising rates cools prices but can slow hiring. The committee has to weigh these, and it must do so with imperfect information. The phrase "ample <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a> regime" in the 2020 announcement means that the banking system holds so many <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a> that the Fed steers rates with the interest it pays, not by limiting how many <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a> exist.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">On March 16, 2022, the <a class="gl" href="#g-fomc" title="FOMC: The Federal Open Market Committee. This group inside the Federal Reserve meets about eight times a year and votes on the target range for the federal funds rate. (/eff-oh-em-SEE/)"><strong>FOMC</strong></a> announced a decision, and the Federal <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>Reserve</strong></a>'s own statement is a primary source worth reading closely. The Fed had held its rate range near zero since March 2020, in response to the pandemic. This is the decision that ended that period. Read the main sentence, and the sentence that follows it.</p><div style="background: #F7F9FC; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 20px; margin: 16px 0;"><div style="font-size: 11px; color: #c7922c; margin-bottom: 8px;">&#128220; PRIMARY SOURCE</div><div style="font-size: 18px; color: #0e1c42; line-height: 1.65; font-style: italic;">"In support of these goals, the Committee decided to raise the <a class="gl" href="#g-target-range" title="Target Range: The span of interest rates, such as 1/4 to 1/2 percent, that the Fed aims to keep the federal funds rate within. (/TAR-get raynj/)"><strong>target range</strong></a> for the federal funds rate to 1/4 to 1/2 percent and anticipates that ongoing increases in the <a class="gl" href="#g-target-range" title="Target Range: The span of interest rates, such as 1/4 to 1/2 percent, that the Fed aims to keep the federal funds rate within. (/TAR-get raynj/)"><strong>target range</strong></a> will be appropriate."<br /><br />"Inflation remains elevated, reflecting supply and demand imbalances related to the pandemic, higher energy prices, and broader price pressures."</div><div style="font-size: 14px; color: #4a5575; margin-top: 8px;">Federal <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>Reserve</strong></a>, "Federal <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>Reserve</strong></a> issues <a class="gl" href="#g-fomc" title="FOMC: The Federal Open Market Committee. This group inside the Federal Reserve meets about eight times a year and votes on the target range for the federal funds rate. (/eff-oh-em-SEE/)"><strong>FOMC</strong></a> statement," March 16, 2022. federalreserve.gov. Ellipses and trimming are minor; check against the full release.</div><!-- BUILD NOTE: typeset text. The original release is also available as a PDF that can be shown as an image. The two quotes were checked against the official page; the second sentence is joined from adjacent clauses, so confirm punctuation against the page before publishing. --></div><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Notice three things. First, the Committee names its goals, which are maximum employment and stable prices. Second, it says more increases are expected, and that signal shapes what banks and borrowers do before anything else happens. Third, the vote. Eight members voted in favor, and one, James Bullard, voted against, because he "preferred at this meeting to raise the <a class="gl" href="#g-target-range" title="Target Range: The span of interest rates, such as 1/4 to 1/2 percent, that the Fed aims to keep the federal funds rate within. (/TAR-get raynj/)"><strong>target range</strong></a> for the federal funds rate by 0.5 percentage point to 1/2 to 3/4 percent." He did not oppose raising rates. He wanted a bigger step. Even the experts who run the system disagreed about how fast to go.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">That disagreement is a useful lesson in honesty about economics. Nobody knows exactly how strongly a rate change will affect prices and jobs, or how long the effect will take. The Fed acts on its best judgment and then adjusts. If a source tells you that a policy will work exactly as planned, treat it with caution.</p></div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;"><div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128178; PART 4 &middot; FROM A VOTE IN WASHINGTON TO YOUR MONTHLY PAYMENT</div><div class="ow-chain"><div class="step">The <a class="gl" href="#g-fomc" title="FOMC: The Federal Open Market Committee. This group inside the Federal Reserve meets about eight times a year and votes on the target range for the federal funds rate. (/eff-oh-em-SEE/)"><strong>FOMC</strong></a> raises its <a class="gl" href="#g-target-range" title="Target Range: The span of interest rates, such as 1/4 to 1/2 percent, that the Fed aims to keep the federal funds rate within. (/TAR-get raynj/)"><strong>target range</strong></a>.</div><div class="arrow">&#10145;</div><div class="step">Banks pay more to get short-term money, and they earn more on <a class="gl" href="#g-reserves" title="Reserves: Money that a bank keeps on hand or deposits at the Federal Reserve instead of lending out. (/rih-ZURVZ/)"><strong>reserves</strong></a>.</div><div class="arrow">&#10145;</div><div class="step">Banks raise the rates they charge borrowers.</div><div class="arrow">&#10145;</div><div class="step">Borrowing costs more, so some people borrow and spend less.</div><div class="arrow">&#10145;</div><div class="step">Spending cools, which tends to ease price increases.</div></div><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Follow the chain to your own pocket. Suppose a family borrows $162,000 for 30 years at a fixed rate, the sample loan you will study in Lesson 8.03. Here is what the monthly payment is at four different rates. Each payment comes from the standard loan formula, which you will learn next lesson.</p><table class="ow-table"><tr><th>Interest rate</th><th>Monthly payment (principal and interest)</th><th>Total interest over 30 years</th></tr><tr><td>2.875%</td><td>$672.13</td><td>about $79,970</td></tr><tr><td>3.875%</td><td>$761.78</td><td>about $112,240</td></tr><tr><td>4.875%</td><td>$857.32</td><td>about $146,640</td></tr><tr><td>5.875%</td><td>$958.29</td><td>about $182,980</td></tr></table><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Look at the pattern. Each full percentage point adds roughly $90 to $100 to the monthly payment, and tens of thousands of dollars to the total cost. A rate decision that looks small in the news, one quarter of a point or half a point, is large when it is multiplied across a lifetime of borrowing. That is also why the Fed's choices are hard. A higher rate fights rising prices, but it also makes homes, cars, and business loans more expensive.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">One more practical point. Many credit card rates and some other loans have variable rates, which move up and down with a <a class="gl" href="#g-benchmark" title="Benchmark: A standard that other things are measured against. A benchmark interest rate is a rate that other rates are compared with. (/BENCH-mark/)"><strong>benchmark</strong></a>, and so they respond quickly when the Fed changes course. A fixed-rate mortgage, by contrast, locks in the rate you were given at the start. That is one reason a fixed rate can feel safer, and also why the timing of when you borrow matters.</p><p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A good way to test your understanding is to ask a counterfactual question, the kind economists use. Suppose the Fed in March 2022 had left rates near zero and said nothing about future increases. Would borrowers have borrowed more? Would prices have risen more or less? There is no way to run the experiment again, and honest economists give different answers. What you can do is notice the logic on each side and weigh the evidence you see. That habit, reasoning carefully about what did not happen, is part of what an educated person does when reading about any policy.</p><div class="optima-widget ow-check"><div class="widget-kicker">&#9889; CHECK YOUR UNDERSTANDING</div><div class="ow-row" data-correct="1" data-fb="Correct. The FOMC sets a target range, and the Fed uses its tools to keep the rate inside it." data-hint="Not quite. Reread the first paragraph of Part 3."><div class="widget-question">Which best describes what the <a class="gl" href="#g-fomc" title="FOMC: The Federal Open Market Committee. This group inside the Federal Reserve meets about eight times a year and votes on the target range for the federal funds rate. (/eff-oh-em-SEE/)"><strong>FOMC</strong></a> votes on?</div><div class="widget-options"><button data-i="0">The price of a gallon of gas</button><button data-i="1">A target range for the federal funds rate</button><button data-i="2">Each bank's loan rate</button><button data-i="3">The size of the national debt</button></div><div class="widget-feedback"></div></div><div class="ow-row" data-correct="2" data-fb="Right. He preferred a 0.5 percentage point increase, which is larger than the one made." data-hint="Not quite. Reread the paragraph that begins &#x27;Notice three things.&#x27;"><div class="widget-question">In the March 2022 vote, why did James Bullard dissent?</div><div class="widget-options"><button data-i="0">He wanted no change</button><button data-i="1">He wanted rates to fall</button><button data-i="2">He wanted a larger increase than the Committee chose</button><button data-i="3">He opposed all central banks</button></div><div class="widget-feedback"></div></div><div class="ow-row" data-correct="2" data-fb="Yes. The payment rises from $761.78 to $857.32, an increase of about $95.54." data-hint="Not quite. Look at the table in Part 4 and subtract the two payments."><div class="widget-question">A $162,000, 30-year loan goes from 3.875% to 4.875%. About what happens to the monthly payment?</div><div class="widget-options"><button data-i="0">It drops by about $95</button><button data-i="1">It stays the same</button><button data-i="2">It rises by about $95</button><button data-i="3">It doubles</button></div><div class="widget-feedback"></div></div><button class="widget-reset">Reset</button></div></div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;"><div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div><div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 8.02 Reading Quiz</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on fractional reserves, the FOMC, and how rate decisions reach borrowers.</div></div></div><div style="display: flex; align-items: flex-start; gap: 14px; margin-top: 16px;"><div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div><div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 8.02 Primary Source Exercise</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Four questions on the Federal Reserve statement above. This is part of your weekly work.</div></div></div><div style="display: flex; align-items: flex-start; gap: 14px; margin-top: 16px;"><div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div><div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 8.02 Assignment</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short written response. You will trace how a rate decision changes the cost of a loan.</div></div></div><div style="display: flex; align-items: flex-start; gap: 14px; margin-top: 16px;"><div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">4</div><div><div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 8.02 VR Lesson Resources</strong></div><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">An optional immersive activity in your VR headset that lets you walk through a bank's flow of deposits and loans.</div></div></div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128170; A THOUGHT TO CARRY FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Prudence is the habit of looking beyond today. The Fed's committee argues in public about how fast to move, and a family borrowing for a house should be just as careful about what a rate means over thirty years.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 8.02 &middot; Fractional-Reserve Banking and How the Fed Sets Interest Rates</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  function scope(el) { return el.closest('.optima-widget'); }
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (say) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+      return;
+    }
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = scope(reset);
+      if (!w) return;
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'right', 'wrong'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = scope(rBtn);
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.getAttribute('data-response') || '';
+      fb.classList.add('show');
+      return;
+    }
+    var cBtn = e.target.closest('.ow-check .ow-row .widget-options button');
+    if (cBtn) {
+      var row = cBtn.closest('.ow-row');
+      var good = parseInt(row.getAttribute('data-correct'), 10) === parseInt(cBtn.getAttribute('data-i'), 10);
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('right', 'wrong'); });
+      cBtn.classList.add(good ? 'right' : 'wrong');
+      var rf = row.querySelector('.widget-feedback');
+      rf.innerHTML = good ? row.getAttribute('data-fb') : (row.getAttribute('data-hint') || 'Not quite. Try again.');
+      rf.classList.add('show');
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  window.addEventListener('message', function (e) {
+    if (!e.data || !e.data.optimaWidgetHeight) return;
+    document.querySelectorAll('iframe.ow-lab-frame').forEach(function (f) {
+      if (f.contentWindow === e.source) f.style.height = (e.data.optimaWidgetHeight + 8) + 'px';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 5.02</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+</style>
+<style>
+    details.ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    details.ow-reveal summary { cursor: pointer; font-size: 16px; color: #0E1C42; line-height: 1.5; }
+    details.ow-reveal .ow-reveal-body { margin-top: 10px; font-size: 15px; color: #1a2340; line-height: 1.6; border-left: 3px solid #C7922C; padding-left: 12px; }
+    .ow-match .ow-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 10px 0; }
+    @media (max-width: 640px) { .ow-match .ow-cols { grid-template-columns: 1fr; } }
+    .ow-match .ow-col { display: flex; flex-direction: column; gap: 8px; }
+    .ow-match .ow-col button, .ow-order .ow-pool button { text-align: left; background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #0E1C42; cursor: pointer; font-family: inherit; line-height: 1.45; transition: all 0.15s; }
+    .ow-match .ow-col button:hover:enabled, .ow-order .ow-pool button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-match .ow-col button.picked { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .ow-match .ow-col button.done { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; cursor: default; }
+    .ow-match .ow-col button.shake, .ow-order .ow-pool button.shake { background: #FDECEC; border-color: #C0392B; }
+    .ow-order .ow-pool { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .ow-order ol.ow-line { margin: 10px 0 0 0; padding: 0; list-style: none; counter-reset: ow; }
+    .ow-order ol.ow-line li { counter-increment: ow; display: flex; gap: 12px; align-items: flex-start; background: #D8F0DD; border: 1px solid #2A9D5C; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 15px; color: #1A6B3D; line-height: 1.45; }
+    .ow-order ol.ow-line li:before { content: counter(ow); min-width: 24px; height: 24px; border-radius: 50%; background: #2A9D5C; color: #FFFFFF; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ow-order .ow-when { display: block; font-size: 13px; color: #2d6a47; margin-top: 2px; }
+</style>
+<style>
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════
+
+     WHAT IT DOES
+       Adds a "Listen" player that reads the page aloud using the browser's
+       built-in Web Speech API (no accounts, no API keys, works offline once
+       the page is loaded). The paragraph currently being read is highlighted
+       in pale gold and scrolled into view. Works inside a Canvas iframe.
+
+     WHERE TO PASTE
+       Into any GitHub-hosted Optima lesson page (the full-HTML-document kind,
+       NOT Canvas RCE pages — the RCE strips <script>). Paste this whole block
+       just inside the body wrapper, right BEFORE the first content card.
+
+     OPTIONS
+       • Add  data-ra-skip  to any element the reader should NOT read
+         (e.g. the local preview banner, decorative text, answer keys).
+       • Add  data-readaloud-root  to one container to limit reading to it.
+         Default scope: the .canvas-frame wrapper, else <body>.
+
+     NOTES
+       • The player never reads itself, <button> labels, or hidden elements
+         (so unrevealed widget feedback stays unread until shown).
+       • If the browser has no speech voices, the player disables itself
+         with a friendly message instead of breaking the page.
+-->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 5</div>
+        <div style="font-size: 12px; color: #666;">International Economics and Trade</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 5.02</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Trade Barriers and Free Trade Zones</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 5.02</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Trade Barriers and Free Trade Zones</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">If free trade grows the economic pie, why do governments keep restricting it?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Comparative advantage says specialization and trade make everyone richer. Real governments still impose <strong>tariffs</strong>, <strong>quotas</strong>, and <strong>subsidies</strong> anyway &mdash; and other governments go the opposite direction with free trade zones. Today is about why both happen.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> name common trade barriers and why governments impose them anyway.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain how free trade zones like the EU or USMCA integrate economies.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> weigh protectionism against free trade using concentrated benefits vs. diffuse costs.</div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        
+    <div data-gl-box="1" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin: 0 0 20px 0;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-absolute-advantage" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Absolute Advantage</strong> <span style="color: #6b7a99; font-size: 14px;">/AB-suh-loot ad-VAN-tij/</span><button class="gl-speak" type="button" data-say="absolute advantage" aria-label="Hear how to say Absolute Advantage" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The ability to produce more of a good with the same resources than another producer can.</div></div>
+            <div id="g-bilateral" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Bilateral</strong> <span style="color: #6b7a99; font-size: 14px;">/by-LAT-er-ul/</span><button class="gl-speak" type="button" data-say="bilateral" aria-label="Hear how to say Bilateral" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Involving two countries.</div></div>
+            <div id="g-comparative-advantage" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Comparative Advantage</strong> <span style="color: #6b7a99; font-size: 14px;">/kum-PAIR-uh-tiv ad-VAN-tij/</span><button class="gl-speak" type="button" data-say="comparative advantage" aria-label="Hear how to say Comparative Advantage" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The ability to produce a good at a lower opportunity cost than another producer.</div></div>
+            <div id="g-embargo" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Embargo</strong> <span style="color: #6b7a99; font-size: 14px;">/em-BAR-goh/</span><button class="gl-speak" type="button" data-say="embargo" aria-label="Hear how to say Embargo" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A government order banning trade with a particular country.</div></div>
+            <div id="g-interdependence" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Interdependence</strong> <span style="color: #6b7a99; font-size: 14px;">/in-ter-dih-PEN-dens/</span><button class="gl-speak" type="button" data-say="interdependence" aria-label="Hear how to say Interdependence" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A condition in which people or countries rely on one another.</div></div>
+            <div id="g-multilateral" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Multilateral</strong> <span style="color: #6b7a99; font-size: 14px;">/mul-tee-LAT-er-ul/</span><button class="gl-speak" type="button" data-say="multilateral" aria-label="Hear how to say Multilateral" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Involving many countries.</div></div>
+            <div id="g-sanction" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Sanction</strong> <span style="color: #6b7a99; font-size: 14px;">/SANGK-shun/</span><button class="gl-speak" type="button" data-say="sanction" aria-label="Hear how to say Sanction" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A penalty, often a trade restriction, used to pressure another country.</div></div>
+            <div id="g-specialization" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Specialization</strong> <span style="color: #6b7a99; font-size: 14px;">/spesh-uh-lih-ZAY-shun/</span><button class="gl-speak" type="button" data-say="specialization" aria-label="Hear how to say Specialization" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Focusing on the work you do best and trading for the rest.</div></div>
+            <div id="g-tariff" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Tariff</strong> <span style="color: #6b7a99; font-size: 14px;">/TAIR-if/</span><button class="gl-speak" type="button" data-say="tariff" aria-label="Hear how to say Tariff" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A tax on imported goods.</div></div>
+    </div>
+<!-- gl-added-m1-m5 -->
+<div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; RESTRICTING TRADE VS. OPENING IT</div>
+
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">If a tariff raises prices for millions of consumers but saves a few thousand jobs in one industry, do you think that trade-off is worth it? (No wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="That instinct tracks most economists' view &mdash; but the reading explains why the trade-off persists anyway: the saved jobs are concentrated and politically loud, while the higher prices are diffuse and barely noticed by any one consumer.">&#9878;&#65039; Probably not worth it overall</button>
+                <button data-response="Protecting real jobs and communities is a real value, even if it comes with broader costs &mdash; that's exactly the political logic behind protectionism this lesson explains.">&#128100; Worth it, to protect real jobs</button>
+                <button data-response="That's exactly right, and it's exactly why economists and policymakers still argue about this after centuries of the same debate.">&#129300; Depends how you weigh concentrated vs. spread-out costs</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Trade Barriers: Restricting the Flow</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A <strong><a class="gl" href="#g-tariff" title="tariff: A tax on imported goods. (/TAIR-if/)">tariff</a></strong> is a tax on imports, either specific (a flat dollar amount) or <strong><a class="gl" href="#g-ad-valorem" title="ad valorem: Latin for &quot;according to value.&quot; A tax set as a percentage of a good's value. (/ad vuh-LOR-um/)"><em>ad valorem</em></a></strong> (a percentage of value). A <strong>quota</strong> caps the physical quantity that can enter. <strong>Subsidies</strong> give domestic producers an artificial cost advantage. All three undermine the efficiency gains of <a class="gl" href="#g-comparative-advantage" title="comparative advantage: The ability to produce a good at a lower opportunity cost than another producer. (/kum-PAIR-uh-tiv ad-VAN-tij/)"><strong>comparative advantage</strong></a> by keeping resources from flowing to their most productive uses &mdash; yet they persist because benefits are concentrated on a vocal, organized industry while costs (higher prices, less choice) are <strong>diffuse</strong> across millions of consumers who barely notice.</p>
+    <div data-gl-box="1" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin: 16px 0;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#127760; FOREIGN LANGUAGE VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">This lesson uses a word from another language. It appears in italics in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-ad-valorem" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;"><em>Ad Valorem</em></strong> <span style="color: #6b7a99; font-size: 14px;">/ad vuh-LOR-um/</span><button class="gl-speak" type="button" data-say="ad valorem" aria-label="Hear how to say Ad Valorem" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Latin for &quot;according to value.&quot; A tax set as a percentage of a good's value.</div></div>
+    </div>
+
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Why Governments Impose Barriers Anyway</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Protecting "infant industries" not yet able to compete globally is one rationale (19th-century U.S. textiles and steel). National security is another: overdependence on imports for oil, food, or medical supplies became a visible concern during COVID-19 supply chain disruptions. <strong>Foreign policy</strong> is a third: <strong><a class="gl" href="#g-sanction" title="sanction: A penalty, often a trade restriction, used to pressure another country. (/SANGK-shun/)">sanctions</a></strong> and <strong><a class="gl" href="#g-embargo" title="embargo: A government order banning trade with a particular country. (/em-BAR-goh/)">embargoes</a></strong> (against apartheid-era South Africa, or Russia more recently) use trade restriction as pressure without military force. And domestic politics matters directly: workers facing import competition <strong>lobby</strong> for protection because their job losses are immediate and visible, while free trade's gains are diffuse and easy to overlook.</p>
+
+        <div class="optima-widget ow-match">
+            <div class="widget-kicker">&#9889; MATCH IT &middot; REASON AND CASE</div>
+            <div class="widget-question">Tap a case on the left, then tap the reason for trade barriers on the right that it shows.</div>
+            <div class="ow-cols"><div class="ow-col ow-left"></div><div class="ow-col ow-right"></div></div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+            <script type="application/json" class="ow-data">{"pairs":[{"l":"Nineteenth-century U.S. textiles and steel","r":"Protecting infant industries not yet able to compete globally."},{"l":"COVID-19 supply chain disruptions","r":"National security: worry about depending on imports for oil, food, or medical supplies."},{"l":"Sanctions on apartheid-era South Africa","r":"Foreign policy: pressure without military force."},{"l":"Workers facing import competition lobby for protection","r":"Domestic politics: their job losses are immediate and visible."}],"order":[3,0,2,1],"done":"All four matched. Notice that the last reason is about who speaks up, not about what is best for the whole economy."}</script>
+        </div>
+<!-- ow-added-m1-m5 -->
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Free Trade Zones: Opening the Flow</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong><a class="gl" href="#g-bilateral" title="bilateral: Involving two countries. (/by-LAT-er-ul/)">Bilateral</a></strong> agreements involve two countries; <strong><a class="gl" href="#g-multilateral" title="multilateral: Involving many countries. (/mul-tee-LAT-er-ul/)">multilateral</a></strong> blocs involve many. The <strong>European Union</strong> is the deepest example: beyond eliminating <a class="gl" href="#g-tariff" title="tariff: A tax on imported goods. (/TAIR-if/)"><strong>tariffs</strong></a>, it <strong>harmonizes</strong> regulations, allows free movement of labor and capital, and shares a common currency. The <strong>USMCA</strong> (which replaced <strong>NAFTA</strong>) lets a car be designed in the U.S., sourced from Mexico, and assembled in Canada without steep <a class="gl" href="#g-tariff" title="tariff: A tax on imported goods. (/TAIR-if/)"><strong>tariffs</strong></a>. Consumers get lower prices and more variety; businesses get access to far larger markets, which drives <strong>efficiency gains</strong> and innovation. Beyond economics, deep trade <strong>integration</strong> gives nations a real incentive to stay at peace, since conflict would disrupt valuable ties &mdash; the EU's post-WWII peace is often cited as exactly this dynamic in action.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Free Trade Has Real Costs Too</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Domestic industries that can't compete with cheaper imports genuinely suffer: factories close, jobs get <strong>outsourced</strong>, workers are <strong>displaced</strong>. Smaller countries within a trade <strong>bloc</strong> sometimes worry about being overshadowed by dominant members. And regulatory harmonization can create pressure toward weaker labor or environmental standards, sometimes called a "race to the bottom." None of this erases free trade's net gains, but it explains why the debate between protectionism and openness never fully resolves &mdash; both sides are responding to something real.</p>
+
+        <div class="flip-grid" style="margin-top: 18px;">
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Tariff</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">A tax on imported goods, either a flat amount or a percentage of value, that raises their price relative to domestic products.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Quota</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">A government-imposed limit on the physical quantity of a good that can be imported.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Embargo</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">A government order banning trade entirely with a specific country, often as a foreign-policy tool.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Free Trade Zone</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">An agreement between two or more countries to lower or eliminate trade restrictions between them.</div></div></div>
+        </div>
+        <button class="widget-reset" style="margin-top:14px;">Reset all cards</button>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; KEY VOCABULARY</div>
+        <p style="font-size: 16px; color: #1a2340; line-height: 1.7; margin: 0;">
+        <strong>Tariff</strong> &mdash; a tax imposed on imported goods.<br>
+        <strong>Quota</strong> &mdash; a government-imposed limit on the quantity of a good that can be imported.<br>
+        <strong>Subsidy</strong> &mdash; financial assistance from the government to support businesses or industries.<br>
+        <strong>Protectionism</strong> &mdash; economic policies restricting imports to shield domestic industries.<br>
+        <strong>Ad Valorem</strong> &mdash; a tax calculated as a percentage of a good's value.<br>
+        <strong>Bureaucratic</strong> &mdash; related to the administrative rules of government agencies.<br>
+        <strong>Diffuse</strong> &mdash; spread out rather than concentrated in one place.<br>
+        <strong>Foreign Policy</strong> &mdash; a nation's strategy for dealing with other countries.<br>
+        <strong>Sanction</strong> &mdash; a penalty or restriction to influence a country's behavior.<br>
+        <strong>Embargo</strong> &mdash; a government order banning trade with a specific country.<br>
+        <strong>Lobby</strong> &mdash; to attempt to influence lawmakers to support specific policies.<br>
+        <strong>Fragmenting</strong> &mdash; breaking into smaller parts, often weakening overall unity.<br>
+        <strong>Bilateral / Multilateral</strong> &mdash; involving two parties, or three or more.<br>
+        <strong>European Union (EU)</strong> &mdash; a political and economic union of European countries.<br>
+        <strong>USMCA / NAFTA</strong> &mdash; the trade agreements governing free trade among the U.S., Mexico, and Canada.<br>
+        <strong>Transformative</strong> &mdash; causing major, lasting change.<br>
+        <strong>Integration</strong> &mdash; combining parts into a unified whole.<br>
+        <strong>Outsource</strong> &mdash; to obtain goods or services from an outside supplier, often abroad.<br>
+        <strong>Displaced</strong> &mdash; forced to move or replaced, often referring to job loss.<br>
+        <strong>Bloc</strong> &mdash; a group of countries acting together for shared purposes.<br>
+        <strong>Harmonization</strong> &mdash; aligning rules or standards across countries to reduce differences.<br>
+        <strong>Counterpoint</strong> &mdash; an opposing viewpoint presented alongside another idea.
+        </p>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 5.02 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on trade barriers and free trade zones.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; CARRY THIS FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Next time you see a news story about a new tariff, ask who benefits (concentrated) and who pays (diffuse). Next lesson traces how money actually flows between households, firms, and government in an open economy.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 5.02 &middot; Trade Barriers and Free Trade Zones</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      document.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      document.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      document.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function data(w) { return JSON.parse(w.querySelector('script.ow-data').textContent); }
+  function shake(b) { b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 500); }
+
+  document.querySelectorAll('.optima-widget.ow-match').forEach(function (w) {
+    var d = data(w), L = w.querySelector('.ow-left'), R = w.querySelector('.ow-right'), fb = w.querySelector('.widget-feedback');
+    var picked = null, done = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      picked = null; done = 0; L.innerHTML = ''; R.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.pairs.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p.l; b.setAttribute('data-k', i); L.appendChild(b); });
+      d.order.forEach(function (i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.pairs[i].r; b.setAttribute('data-k', i); R.appendChild(b); });
+    }
+    L.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      L.querySelectorAll('button').forEach(function (x) { x.classList.remove('picked'); });
+      b.classList.add('picked'); picked = b;
+    });
+    R.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      if (!picked) { say('Pick an item on the left first.'); return; }
+      if (picked.getAttribute('data-k') === b.getAttribute('data-k')) {
+        picked.classList.remove('picked'); picked.classList.add('done'); b.classList.add('done'); picked = null; done++;
+        say(done === d.pairs.length ? d.done : 'That pair fits.');
+      } else {
+        shake(b); say('Not that one. Reread the section above and try another.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.querySelectorAll('.optima-widget.ow-order').forEach(function (w) {
+    var d = data(w), pool = w.querySelector('.ow-pool'), line = w.querySelector('.ow-line'), fb = w.querySelector('.widget-feedback');
+    var next = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      next = 0; pool.innerHTML = ''; line.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.shown.forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.events[n].t; b.setAttribute('data-n', n); pool.appendChild(b); });
+    }
+    pool.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var n = parseInt(b.getAttribute('data-n'), 10);
+      if (n === next) {
+        var li = document.createElement('li'), s = document.createElement('span');
+        s.appendChild(document.createTextNode(d.events[n].t));
+        if (d.events[n].w) { var wh = document.createElement('span'); wh.className = 'ow-when'; wh.textContent = d.events[n].w; s.appendChild(wh); }
+        li.appendChild(s); line.appendChild(li); pool.removeChild(b); next++;
+        if (next >= d.events.length) { say(d.done); } else { fb.classList.remove('show'); }
+      } else {
+        shake(b); say('Not the next one yet. Ask what has to come first.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('.widget-reset');
+    if (!r) return;
+    var w = r.closest('.optima-widget');
+    if (w) w.querySelectorAll('details.ow-reveal').forEach(function (d) { d.open = false; });
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (!say) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  });
+})();
+</script>
+</body>
+</html>

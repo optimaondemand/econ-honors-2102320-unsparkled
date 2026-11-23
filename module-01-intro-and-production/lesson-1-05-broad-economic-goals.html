@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 1.05</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+    .ow-scale .widget-options { justify-content: space-between; }
+    .ow-scale .widget-options button { flex: 1; text-align: center; }
+</style>
+<style>
+    details.ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    details.ow-reveal summary { cursor: pointer; font-size: 16px; color: #0E1C42; line-height: 1.5; }
+    details.ow-reveal .ow-reveal-body { margin-top: 10px; font-size: 15px; color: #1a2340; line-height: 1.6; border-left: 3px solid #C7922C; padding-left: 12px; }
+    .ow-match .ow-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 10px 0; }
+    @media (max-width: 640px) { .ow-match .ow-cols { grid-template-columns: 1fr; } }
+    .ow-match .ow-col { display: flex; flex-direction: column; gap: 8px; }
+    .ow-match .ow-col button, .ow-order .ow-pool button { text-align: left; background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #0E1C42; cursor: pointer; font-family: inherit; line-height: 1.45; transition: all 0.15s; }
+    .ow-match .ow-col button:hover:enabled, .ow-order .ow-pool button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-match .ow-col button.picked { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .ow-match .ow-col button.done { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; cursor: default; }
+    .ow-match .ow-col button.shake, .ow-order .ow-pool button.shake { background: #FDECEC; border-color: #C0392B; }
+    .ow-order .ow-pool { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .ow-order ol.ow-line { margin: 10px 0 0 0; padding: 0; list-style: none; counter-reset: ow; }
+    .ow-order ol.ow-line li { counter-increment: ow; display: flex; gap: 12px; align-items: flex-start; background: #D8F0DD; border: 1px solid #2A9D5C; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 15px; color: #1A6B3D; line-height: 1.45; }
+    .ow-order ol.ow-line li:before { content: counter(ow); min-width: 24px; height: 24px; border-radius: 50%; background: #2A9D5C; color: #FFFFFF; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ow-order .ow-when { display: block; font-size: 13px; color: #2d6a47; margin-top: 2px; }
+</style>
+<style>
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════
+
+     WHAT IT DOES
+       Adds a "Listen" player that reads the page aloud using the browser's
+       built-in Web Speech API (no accounts, no API keys, works offline once
+       the page is loaded). The paragraph currently being read is highlighted
+       in pale gold and scrolled into view. Works inside a Canvas iframe.
+
+     WHERE TO PASTE
+       Into any GitHub-hosted Optima lesson page (the full-HTML-document kind,
+       NOT Canvas RCE pages — the RCE strips <script>). Paste this whole block
+       just inside the body wrapper, right BEFORE the first content card.
+
+     OPTIONS
+       • Add  data-ra-skip  to any element the reader should NOT read
+         (e.g. the local preview banner, decorative text, answer keys).
+       • Add  data-readaloud-root  to one container to limit reading to it.
+         Default scope: the .canvas-frame wrapper, else <body>.
+
+     NOTES
+       • The player never reads itself, <button> labels, or hidden elements
+         (so unrevealed widget feedback stays unread until shown).
+       • If the browser has no speech voices, the player disables itself
+         with a friendly message instead of breaking the page.
+-->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 1</div>
+        <div style="font-size: 12px; color: #666;">Introduction to Economics and Production</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 1.05</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Broad Economic Goals</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 1.05</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Broad Economic Goals</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What is every economic system actually trying to achieve?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Whatever system a nation runs, leaders and citizens share five underlying goals: efficiency, growth, freedom, fairness, and stability. No nation hits all five perfectly at once &mdash; this lesson is about seeing why they trade off against each other.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> define efficiency, growth, freedom, fairness, and stability as economic goals.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish productive efficiency from allocative efficiency.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why pursuing one economic goal often means trading off against another.</div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        
+    <div data-gl-box="1" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin: 0 0 20px 0;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-allocative-efficiency" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Allocative Efficiency</strong> <span style="color: #6b7a99; font-size: 14px;">/AL-uh-kay-tiv ih-FISH-un-see/</span><button class="gl-speak" type="button" data-say="allocative efficiency" aria-label="Hear how to say Allocative Efficiency" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Using resources to make the things people want most.</div></div>
+            <div id="g-barter" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Barter</strong> <span style="color: #6b7a99; font-size: 14px;">/BAR-ter/</span><button class="gl-speak" type="button" data-say="barter" aria-label="Hear how to say Barter" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Trading goods or services directly for other goods or services, without using money.</div></div>
+            <div id="g-externality" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Externality</strong> <span style="color: #6b7a99; font-size: 14px;">/ek-ster-NAL-ih-tee/</span><button class="gl-speak" type="button" data-say="externality" aria-label="Hear how to say Externality" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A side effect of an activity that lands on people who were not part of the deal, such as pollution.</div></div>
+            <div id="g-gdp" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">GDP</strong> <span style="color: #6b7a99; font-size: 14px;">/jee-dee-PEE/</span><button class="gl-speak" type="button" data-say="gross domestic product" aria-label="Hear how to say GDP" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Gross domestic product: the total value of all goods and services a country produces in a period of time.</div></div>
+            <div id="g-inflation" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Inflation</strong> <span style="color: #6b7a99; font-size: 14px;">/in-FLAY-shun/</span><button class="gl-speak" type="button" data-say="inflation" aria-label="Hear how to say Inflation" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A general rise in prices over time, which means each dollar buys less.</div></div>
+            <div id="g-productive-efficiency" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Productive Efficiency</strong> <span style="color: #6b7a99; font-size: 14px;">/pruh-DUK-tiv ih-FISH-un-see/</span><button class="gl-speak" type="button" data-say="productive efficiency" aria-label="Hear how to say Productive Efficiency" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Making something at the lowest possible cost.</div></div>
+            <div id="g-property-rights" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Property Rights</strong> <span style="color: #6b7a99; font-size: 14px;">/PROP-er-tee ryts/</span><button class="gl-speak" type="button" data-say="property rights" aria-label="Hear how to say Property Rights" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The legal right to own, use, and keep the benefits of what you have built or bought.</div></div>
+            <div id="g-quota" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Quota</strong> <span style="color: #6b7a99; font-size: 14px;">/KWOH-tuh/</span><button class="gl-speak" type="button" data-say="quota" aria-label="Hear how to say Quota" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A set limit or required amount, such as the tons of steel a factory must make.</div></div>
+            <div id="g-subsistence" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Subsistence</strong> <span style="color: #6b7a99; font-size: 14px;">/sub-SIS-tens/</span><button class="gl-speak" type="button" data-say="subsistence" aria-label="Hear how to say Subsistence" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Producing only enough to meet basic needs, with nothing left over.</div></div>
+    </div>
+<!-- gl-added-m1-m5 -->
+<div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; FIVE GOALS, ONE SET OF TRADE-OFFS</div>
+
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">If you had to pick the single most important economic goal for a country to pursue, which would you lean toward right now? (No wrong answer &mdash; revisit this after the reading.)</div>
+            <div class="widget-options">
+                <button data-response="Growth expands what's possible for everyone, but watch for how the reading complicates this &mdash; unshared growth can still leave a society less fair or less stable.">&#128200; Growth</button>
+                <button data-response="Fairness matters enormously, but the reading will show you it's the hardest goal to even define, let alone measure &mdash; unlike GDP, there's no single number for 'fair.'">&#9878;&#65039; Fairness</button>
+                <button data-response="Stability keeps people able to plan for the future, but notice how it can be in tension with the risk-taking that drives growth and innovation.">&#128737;&#65039; Stability</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Efficiency</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Efficiency means getting the most out of scarce resources with the least waste. Economists split it in two: <strong><a class="gl" href="#g-productive-efficiency" title="productive efficiency: Making something at the lowest possible cost. (/pruh-DUK-tiv ih-FISH-un-see/)">productive efficiency</a></strong> is producing at the lowest possible cost; <strong><a class="gl" href="#g-allocative-efficiency" title="allocative efficiency: Using resources to make the things people want most. (/AL-uh-kay-tiv ih-FISH-un-see/)">allocative efficiency</a></strong> is directing resources toward what consumers actually want most. A factory that cuts scrap and energy use is gaining <a class="gl" href="#g-productive-efficiency" title="productive efficiency: Making something at the lowest possible cost. (/pruh-DUK-tiv ih-FISH-un-see/)"><strong>productive efficiency</strong></a>; an economy that shifts labor toward high-demand industries is gaining <a class="gl" href="#g-allocative-efficiency" title="allocative efficiency: Using resources to make the things people want most. (/AL-uh-kay-tiv ih-FISH-un-see/)"><strong>allocative efficiency</strong></a>. Clear <a class="gl" href="#g-property-rights" title="property rights: The legal right to own, use, and keep the benefits of what you have built or bought. (/PROP-er-tee ryts/)"><strong>property rights</strong></a> and competitive markets tend to support both; corruption and monopoly tend to undermine both.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Growth</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Growth is a sustained increase in a nation's capacity to produce, usually measured by <strong><a class="gl" href="#g-gdp" title="gdp: Gross domestic product: the total value of all goods and services a country produces in a period of time. (/jee-dee-PEE/)">GDP</a></strong>. Rising <a class="gl" href="#g-gdp" title="gdp: Gross domestic product: the total value of all goods and services a country produces in a period of time. (/jee-dee-PEE/)"><strong>GDP</strong></a> funds better living standards, infrastructure, and services, and lets an economy keep up with a growing population; without it, <strong>stagnation</strong> sets in. South Korea and China are often cited as rapid-growth examples in recent decades. But growth is not automatically good for every other goal: rapid growth has also strained resources, deepened inequality, and worsened pollution in real cases, which is exactly why growth has to be weighed against fairness and stability, not pursued alone.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Freedom</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Economic freedom is the right of individuals and businesses to make their own economic choices with minimal outside interference: what career to pursue, what to produce, what to buy. It fuels innovation and competition, but unrestricted freedom has also produced <strong>monopolistic</strong> practices (Standard Oil, US Steel, before antitrust enforcement) and abuses like unsafe labor conditions when no rules constrain it. Freedom, in other words, tends to need some limits to stay sustainable.</p>
+
+        <div class="optima-widget ow-match">
+            <div class="widget-kicker">&#9889; MATCH IT &middot; THE GOAL IN ACTION</div>
+            <div class="widget-question">Tap a case on the left, then tap the goal or idea on the right that it shows.</div>
+            <div class="ow-cols"><div class="ow-col ow-left"></div><div class="ow-col ow-right"></div></div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+            <script type="application/json" class="ow-data">{"pairs":[{"l":"South Korea and China in recent decades","r":"Growth: a sustained rise in what a nation can produce."},{"l":"Standard Oil and US Steel before antitrust enforcement","r":"Freedom with no limits can end in monopoly."},{"l":"A factory that cuts scrap and energy use","r":"Productive efficiency: producing at the lowest possible cost."},{"l":"An economy that shifts workers toward high-demand industries","r":"Allocative efficiency: directing resources to what consumers want most."}],"order":[3,1,0,2],"done":"All four matched. The two kinds of efficiency sound alike, so notice what each one measures: cost in the first, what people want in the second."}</script>
+        </div>
+<!-- ow-added-m1-m5 -->
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Fairness</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Fairness is the hardest goal to pin down because "fair" itself is contested. Some societies pursue <strong>equality of opportunity</strong> &mdash; the same starting point (education, healthcare, civil rights), with outcomes left to individual <strong>merit</strong>. Others pursue reduced income inequality directly, through <strong>redistributive</strong> tools like <strong>progressive taxation</strong> and <strong>minimum wage</strong> laws. Critics of redistribution worry it can blunt incentives to work or innovate; critics of leaving outcomes alone worry about cycles of poverty. Every modern economy sits somewhere between these positions.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Stability</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Stability means protecting individuals from sudden financial ruin and keeping the whole economy from swinging wildly between boom and bust, like the Great Depression or the 2008 financial crisis. Social safety nets (Social Security, Medicare, Medicaid, unemployment insurance) protect individuals; central banks like the <strong>Federal Reserve</strong> manage <strong>interest rates</strong> and the money supply to fight <strong><a class="gl" href="#g-inflation" title="inflation: A general rise in prices over time, which means each dollar buys less. (/in-FLAY-shun/)">inflation</a></strong>, <strong>deflation</strong>, or <strong>recession</strong> at the national level. Confidence that the system is <strong>resilient</strong> is itself valuable: it is what makes people and businesses willing to invest, spend, and plan long-term.</p>
+
+        <div class="optima-widget ow-scale">
+            <div class="widget-kicker">&#9889; WHERE DOES THIS TRADE-OFF LAND?</div>
+            <div class="widget-question">A government cuts business regulation sharply to accelerate growth and expand economic freedom. Where does this trade-off land on the stability spectrum?</div>
+            <div class="widget-row" data-correct="3" data-fb="Right &mdash; fewer guardrails on fast-moving growth is a classic way stability gets traded away, even though growth and freedom both rise." data-hint="Think about what protects an economy from sudden swings, and what happens to that protection here.">
+                <div class="widget-options">
+                    <button data-choice="0">Strongly increases stability</button>
+                    <button data-choice="1">Slightly increases stability</button>
+                    <button data-choice="2">No effect on stability</button>
+                    <button data-choice="3">Weakens stability</button>
+                </div>
+            </div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; KEY VOCABULARY</div>
+        <p style="font-size: 16px; color: #1a2340; line-height: 1.7; margin: 0;">
+        <strong>Yield</strong> &mdash; the amount of output produced from a given amount of inputs.<br>
+        <strong>Service Sector</strong> &mdash; the part of the economy providing services rather than physical goods (healthcare, education, banking, tourism).<br>
+        <strong>Productive Efficiency</strong> &mdash; producing goods and services at the lowest possible cost using the least resources.<br>
+        <strong>Allocative Efficiency</strong> &mdash; distributing resources to produce what society most desires.<br>
+        <strong>Automation</strong> &mdash; using machines or technology to perform tasks once done by human labor.<br>
+        <strong>Gross Domestic Product (GDP)</strong> &mdash; the total monetary value of all goods and services produced within a country over a period of time.<br>
+        <strong>Stagnation</strong> &mdash; a period of little or no economic growth.<br>
+        <strong>Mechanization</strong> &mdash; introducing machines to perform work previously done by hand.<br>
+        <strong>Purchasing Power</strong> &mdash; the ability to buy goods and services with one's income or resources.<br>
+        <strong>Degradation</strong> &mdash; the decline in quality, condition, or value, often of natural resources or the environment.<br>
+        <strong>Monopolistic</strong> &mdash; a market structure where one firm dominates an industry, limiting competition.<br>
+        <strong>Cornerstone</strong> &mdash; a fundamental element on which something is built.<br>
+        <strong>Merit</strong> &mdash; deserving reward or opportunity based on ability, effort, or achievement.<br>
+        <strong>Redistributive</strong> &mdash; designed to reallocate wealth or resources, often to reduce inequality.<br>
+        <strong>Progressive Taxation</strong> &mdash; a tax system where higher incomes pay a larger percentage in taxes.<br>
+        <strong>Minimum Wage</strong> &mdash; the legally established lowest amount an employer can pay for labor.<br>
+        <strong>Inflation / Deflation</strong> &mdash; a general rise, or fall, in prices over time.<br>
+        <strong>Recession</strong> &mdash; a period of economic decline, typically two consecutive quarters of negative GDP growth.<br>
+        <strong>Federal Reserve</strong> &mdash; the U.S. central bank, which regulates money supply, interest rates, and financial stability.<br>
+        <strong>Interest Rate</strong> &mdash; the percentage a lender charges a borrower for the use of money.<br>
+        <strong>Resilient</strong> &mdash; able to recover quickly from difficulties or shocks.<br>
+        <strong>Volatility</strong> &mdash; the tendency for prices or conditions to change rapidly and unpredictably.
+        </p>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 1.05 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on the five broad economic goals.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; MODULE 1 WRAP</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">You now have the whole vocabulary of the course: scarcity, choice, opportunity cost, the four factors of production, the four economic systems, and the five goals every system is trying to balance. Module 2 puts this to work on the market itself, starting with supply and demand.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 1.05 &middot; Broad Economic Goals</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-scale .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function data(w) { return JSON.parse(w.querySelector('script.ow-data').textContent); }
+  function shake(b) { b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 500); }
+
+  document.querySelectorAll('.optima-widget.ow-match').forEach(function (w) {
+    var d = data(w), L = w.querySelector('.ow-left'), R = w.querySelector('.ow-right'), fb = w.querySelector('.widget-feedback');
+    var picked = null, done = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      picked = null; done = 0; L.innerHTML = ''; R.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.pairs.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p.l; b.setAttribute('data-k', i); L.appendChild(b); });
+      d.order.forEach(function (i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.pairs[i].r; b.setAttribute('data-k', i); R.appendChild(b); });
+    }
+    L.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      L.querySelectorAll('button').forEach(function (x) { x.classList.remove('picked'); });
+      b.classList.add('picked'); picked = b;
+    });
+    R.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      if (!picked) { say('Pick an item on the left first.'); return; }
+      if (picked.getAttribute('data-k') === b.getAttribute('data-k')) {
+        picked.classList.remove('picked'); picked.classList.add('done'); b.classList.add('done'); picked = null; done++;
+        say(done === d.pairs.length ? d.done : 'That pair fits.');
+      } else {
+        shake(b); say('Not that one. Reread the section above and try another.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.querySelectorAll('.optima-widget.ow-order').forEach(function (w) {
+    var d = data(w), pool = w.querySelector('.ow-pool'), line = w.querySelector('.ow-line'), fb = w.querySelector('.widget-feedback');
+    var next = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      next = 0; pool.innerHTML = ''; line.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.shown.forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.events[n].t; b.setAttribute('data-n', n); pool.appendChild(b); });
+    }
+    pool.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var n = parseInt(b.getAttribute('data-n'), 10);
+      if (n === next) {
+        var li = document.createElement('li'), s = document.createElement('span');
+        s.appendChild(document.createTextNode(d.events[n].t));
+        if (d.events[n].w) { var wh = document.createElement('span'); wh.className = 'ow-when'; wh.textContent = d.events[n].w; s.appendChild(wh); }
+        li.appendChild(s); line.appendChild(li); pool.removeChild(b); next++;
+        if (next >= d.events.length) { say(d.done); } else { fb.classList.remove('show'); }
+      } else {
+        shake(b); say('Not the next one yet. Ask what has to come first.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('.widget-reset');
+    if (!r) return;
+    var w = r.closest('.optima-widget');
+    if (w) w.querySelectorAll('details.ow-reveal').forEach(function (d) { d.open = false; });
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (!say) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 6.04</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button.right { background: #E6F4EA; border-color: #2E7D4F; color: #14432a; }
+    .widget-options button.wrong { background: #FBEAEA; border-color: #B84A4A; color: #5c1b1b; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+    .ow-row { padding: 12px 0; border-top: 1px solid #C5DCE5; }
+    .ow-row:first-of-type { border-top: none; }
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .flip-grid { grid-template-columns: 1fr; } }
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+    details.ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    details.ow-reveal summary { cursor: pointer; font-size: 16px; color: #0E1C42; }
+    .ow-chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0; }
+    .ow-chain .step { flex: 1; min-width: 150px; background: #EEF1F8; border: 1px solid #D0D9E8; border-top: 4px solid #0E1C42; border-radius: 6px; padding: 10px 12px; font-size: 14px; color: #1a2340; line-height: 1.5; }
+    .ow-chain .arrow { align-self: center; color: #C7922C; font-size: 20px; }
+    .ow-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .ow-stats .stat { flex: 1; min-width: 150px; background: #FDF3E3; border: 1px solid #E8D2A6; border-radius: 8px; padding: 12px 14px; text-align: center; }
+    .ow-stats .big { font-size: 28px; color: #0E1C42; line-height: 1.1; }
+    .ow-stats .lbl { font-size: 13px; color: #4a5575; margin-top: 4px; line-height: 1.4; }
+    table.ow-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; color: #1a2340; }
+    table.ow-table th { background: #0E1C42; color: #FFFFFF; text-align: left; padding: 9px 12px; font-size: 14px; font-weight: normal; }
+    table.ow-table td { border: 1px solid #D0D9E8; padding: 9px 12px; vertical-align: top; line-height: 1.5; }
+    table.ow-table tr:nth-child(even) td { background: #F7F9FC; }
+
+    .ow-lab { background: #FFFFFF; border: 1px solid #D0D9E8; border-left: 5px solid #C7922C; border-radius: 8px; padding: 14px 16px; margin: 18px 0; }
+    .ow-lab .lab-kicker { font-size: 11px; color: #9a6a12; margin-bottom: 8px; letter-spacing: 0.4px; }
+    .ow-lab .lab-ask { font-size: 16px; color: #1a2340; line-height: 1.55; margin: 0 0 10px 0; }
+    .ow-lab iframe { width: 100%; height: 760px; border: 0; border-radius: 6px; display: block; background: #FFFFFF; }
+
+    .ow-order .ow-pool { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .ow-order .ow-pool button { text-align: left; background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #0E1C42; cursor: pointer; font-family: inherit; line-height: 1.45; transition: all 0.15s; }
+    .ow-order .ow-pool button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-order .ow-pool button.shake { background: #FBEAEA; border-color: #B84A4A; }
+    .ow-order ol.ow-line { margin: 10px 0 0 0; padding: 0; list-style: none; counter-reset: ow; }
+    .ow-order ol.ow-line li { counter-increment: ow; display: flex; gap: 12px; align-items: flex-start; background: #E6F4EA; border: 1px solid #2E7D4F; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 15px; color: #14432a; line-height: 1.45; }
+    .ow-order ol.ow-line li:before { content: counter(ow); min-width: 24px; height: 24px; border-radius: 50%; background: #2E7D4F; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ow-order .ow-when { display: block; font-size: 13px; color: #2c5a41; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 6</div>
+        <div style="font-size: 12px; color: #666;">The Great Depression</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 6.04</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">The Dust Bowl</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 6.04</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">The Dust Bowl: Drought, Debt, and Foreclosure on the Plains</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What happens to a family when the land they own is blowing away and the bank still wants its payment?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">On the southern Plains, the Depression came with a second disaster: the soil itself began to move. This lesson connects what you learned in 6.01 about debt and plowing to a real catastrophe. It also asks a hard question about property. When your land is your income, your home, and your security, what does it mean to lose it?</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain how drought, plowing, and low prices combined to create the Dust Bowl.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> describe what <a class="gl" href="#g-foreclosure" title="foreclosure: When a lender takes and sells property, such as a farm or a house, because the borrower cannot pay the loan. (/for-KLOHZ-er/)"><strong>foreclosure</strong></a> is and why it threatened both farmers and the idea of secure property.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 0px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> read a primary source by a federal soil scientist and explain what he saw that others did not.</div>
+        </div>
+    </div>
+
+    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-conservation" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Conservation</strong> <span style="color: #6b7a99; font-size: 14px;">/kon-ser-VAY-shun/</span><button class="gl-speak" type="button" data-say="conservation" aria-label="Hear how to say Conservation" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Protecting natural resources, such as soil and water, from waste and damage.</div></div>
+            <div id="g-erosion" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Erosion</strong> <span style="color: #6b7a99; font-size: 14px;">/ih-ROH-zhun/</span><button class="gl-speak" type="button" data-say="erosion" aria-label="Hear how to say Erosion" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The wearing away of soil by wind or water.</div></div>
+            <div id="g-foreclosure" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Foreclosure</strong> <span style="color: #6b7a99; font-size: 14px;">/for-KLOHZ-er/</span><button class="gl-speak" type="button" data-say="foreclosure" aria-label="Hear how to say Foreclosure" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">When a lender takes and sells property, such as a farm or a house, because the borrower cannot pay the loan.</div></div>
+            <div id="g-relief" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Relief</strong> <span style="color: #6b7a99; font-size: 14px;">/rih-LEEF/</span><button class="gl-speak" type="button" data-say="relief" aria-label="Hear how to say Relief" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Money, food, or other help given to people in need.</div></div>
+            <div id="g-tenant-farmer" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Tenant Farmer</strong> <span style="color: #6b7a99; font-size: 14px;">/TEN-ant FAR-mer/</span><button class="gl-speak" type="button" data-say="tenant farmer" aria-label="Hear how to say Tenant Farmer" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A farmer who rents land from an owner and pays with money or a share of the crop.</div></div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127786;&#65039; PART 1 &middot; THE DAY THE SKY TURNED BLACK</div>
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">You are about to read about a storm that turned afternoon into night. Before you do, what do you think was the main cause of the Dust Bowl? (No wrong answer. You may change your mind.)</div>
+            <div class="widget-options">
+                <button data-response="Drought was a big part. But the soil had been stripped of the grass that used to hold it down. Watch for how the two causes worked together.">&#127783;&#65039; Drought, plain bad luck</button>
+                <button data-response="That is a strong instinct, and a primary source later in this lesson backs it up. Weather was part of the picture too.">&#128668; Farming methods</button>
+                <button data-response="Good. You have already seen this chain in Lesson 6.01. Debt pushed farmers to plow more, even when it was risky.">&#128176; Debt and falling prices</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Black Sunday</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">On Sunday, April 14, 1935, a cold front pushed south across the Plains. It carried with it a wall of dust. The National Weather Service in Dodge City, Kansas, has kept the record. The dust cloud reached the city at 2:49 in the afternoon. It came from the north. It stood an estimated 500 to 600 feet tall and moved at 50 to 60 miles per hour. Almost total darkness followed at once.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The Weather Bureau log called the storm "one of terror." The storm stretched roughly 800 miles from central Nebraska to the Mexican border. People saw birds flying ahead of the cloud. Afterward, dead small birds were found on the ground. The Red Cross set up <a class="gl" href="#g-relief" title="relief: Money, food, or other help given to people in need. (/rih-LEEF/)"><strong>relief</strong></a> headquarters in Liberal, Kansas. Its officials counted 17 deaths in Kansas from dust pneumonia and three from dust suffocation that were tied to the storm.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">That day gave the region its worst reputation. But it was one storm among many. The Plains had suffered dust storms for years by then. What was new about Black Sunday was how many people saw it.</p>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">The Scientist in the Capital</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A soil scientist named Hugh Hammond Bennett had been warning anyone who would listen. In 1935, he was testifying to Congress about soil loss when a dust storm from the Plains reached Washington. Accounts differ on exact details of the scene, so treat the famous story with some care. What is well documented is the result. On April 27, 1935, Congress passed the Soil <a class="gl" href="#g-conservation" title="Conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>Conservation</strong></a> Act. It created the Soil <a class="gl" href="#g-conservation" title="Conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>Conservation</strong></a> Service, a permanent agency inside the Department of Agriculture, with Bennett as its first chief.</p>
+        <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 14px 20px; margin: 16px 0;"><div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128161; DOES THIS SOUND FAMILIAR?</div><div style="font-size: 16px; color: #1a2340; line-height: 1.6;">Notice the pattern. A scientist raises an alarm for years. Little happens. Then a dramatic event makes the problem impossible to ignore, and Congress acts within weeks. In your own life, you may have seen the same thing with a warning you ignored. Wisdom often looks like acting before the storm arrives, not after.</div></div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127806; PART 2 &middot; WHY THE SOIL BEGAN TO MOVE</div>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Two Causes Working Together</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The weather mattered. A serious drought began in 1931 on the southern Plains, according to American Heritage. Dry years are a normal part of life in the region. The native prairie had survived them for thousands of years.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The difference was what lay on top of the ground. In Lesson 6.01, you learned about the Great Plow-Up. Tractors and one-way plows had turned millions of acres of grassland into wheat fields. American Heritage reports that about 32 million acres of sod were broken in two decades. When rain stopped, the fields dried out, the roots that used to hold the soil were gone, and the wind could lift the topsoil and carry it away. That wearing away is called <a class="gl" href="#g-erosion" title="erosion: The wearing away of soil by wind or water. (/ih-ROH-zhun/)"><strong>erosion</strong></a>.</p>
+        <div class="ow-chain"><div class="step">Wheat prices fall and debts stay fixed.</div><div class="arrow">&#10145;</div><div class="step">Farmers plow more land to earn more.</div><div class="arrow">&#10145;</div><div class="step">Native grass, which held the soil, is gone.</div><div class="arrow">&#10145;</div><div class="step">Drought comes. Dry soil has nothing to hold it.</div><div class="arrow">&#10145;</div><div class="step">Wind lifts the topsoil. Fields and income are lost.</div></div>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This chain is the heart of the lesson. Notice that no step needed a villain. Each farmer was trying to pay a bill and feed a family. The weather did the rest. This does not mean that choices did not matter. It means the harm came from many sensible decisions adding up in a way nobody had planned.</p>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">A Scientist's Warning, Seven Years Early</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Here is where the primary source comes in. In April 1928, the U.S. Department of Agriculture published a circular, a short government report, titled <em>Soil <a class="gl" href="#g-erosion" title="Erosion: The wearing away of soil by wind or water. (/ih-ROH-zhun/)"><strong>Erosion</strong></a>: A National Menace</em>. It was written by H. H. Bennett and W. R. Chapline. Seven years before Black Sunday, it had already named the problem. Here is a passage from the end of Part 1, written by Bennett:</p>
+        <div style="background: #F7F9FC; border-left: 5px solid #C7922C; border-radius: 6px; padding: 16px 20px; margin: 16px 0;">
+            <div style="font-size: 11px; color: #c7922c; margin-bottom: 8px;">&#128220; PRIMARY SOURCE</div>
+            <div style="font-size: 18px; color: #0e1c42; line-height: 1.65; font-style: italic;">"The writer, after 24 years spent in studying the soils of the United States, is of the opinion that soil <a class="gl" href="#g-erosion" title="erosion: The wearing away of soil by wind or water. (/ih-ROH-zhun/)"><strong>erosion</strong></a> is the biggest problem confronting the farmers of the Nation over a tremendous part of its agricultural lands. It seems scarcely necessary to state the perfectly obvious fact that a very large part of this impoverishment and wastage has taken place since the clearing of the forests, the breaking of the prairie sod, and the overgrazing of pasture lands."</div>
+            <div style="font-size: 14px; color: #4a5575; margin-top: 8px;">H. H. Bennett and W. R. Chapline, <em>Soil <a class="gl" href="#g-erosion" title="Erosion: The wearing away of soil by wind or water. (/ih-ROH-zhun/)"><strong>Erosion</strong></a>: A National Menace</em>, U.S. Department of Agriculture, Circular No. 33, April 1928.</div>
+            <!-- TEACHER/BUILD NOTE: replace this typeset block with the page image(s) from the scanned circular (optima-hs-social-studies IV.1) and confirm the printed page number. Do not alter the quoted text. -->
+        </div>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Read the passage slowly. Bennett does not say the weather is the problem. He says the damage has "taken place since" the plowing and clearing. He is arguing that human choices created the vulnerability. He also writes without panic. His tone is that of a man who has spent 24 years looking at the same thing and is stating a conclusion.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Now read the passage a second time with three questions in mind. What is the author's evidence? He cites 24 years of study, which is a long record of experience and not a single event. Who is he writing for? A federal circular is meant for farmers and officials who can act. And what does he leave out? He does not say how a farmer should pay for new practices. That gap is where economics enters the story.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Ask yourself what a farmer reading this in 1928 might have done. Some farmers did change their practices. But a farmer with a mortgage payment due had strong reasons to keep plowing. That is the economic trap: the person who sees the danger may still be unable to afford the safe choice.</p>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127968; PART 3 &middot; DEBT, PROPERTY, AND LOSING THE FARM</div>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">An Externality You Can Breathe</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">In Lesson 4.04 you learned that an externality is a cost that lands on someone who never agreed to it. The Dust Bowl is a vivid case. Dust from a stripped field did not stay on that farm. The Weather Bureau record shows a single storm reaching about 800 miles. A farmer who left a field bare was not only risking his own soil. He was adding to the dust that settled on his neighbor's land and, on the worst days, in his neighbor's lungs.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This helps explain why <a class="gl" href="#g-conservation" title="conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>conservation</strong></a> became a government matter. One farmer who protects his soil gains little if the farms around him stay bare, because the wind does not respect a fence line. Protecting soil works best when many farmers do it together, and that is hard to arrange without a shared rule or shared support. The Soil <a class="gl" href="#g-conservation" title="Conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>Conservation</strong></a> Service was built to help organize that effort.</p>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">What Foreclosure Means</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">When you borrow money to buy a farm, the loan is usually a mortgage. The farm itself is the collateral, the property the lender is allowed to take. If you cannot make the payments, the lender can take the property and sell it. That is a <a class="gl" href="#g-foreclosure" title="foreclosure: When a lender takes and sells property, such as a farm or a house, because the borrower cannot pay the loan. (/for-KLOHZ-er/)"><strong>foreclosure</strong></a>. The lender does not do this out of cruelty. The loan was made on those terms, and the lender needs to recover its money.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">For a farm family, though, the farm is not only an asset. It is a home, a job, a way of life, and often several generations of work. Losing it means losing all of those at once. Economist Lee Alston, writing in the Journal of Economic History, found that farm <a class="gl" href="#g-foreclosure" title="foreclosures: When a lender takes and sells property, such as a farm or a house, because the borrower cannot pay the loan. (/for-KLOHZ-er/)"><strong>foreclosures</strong></a> during the 1920s and 1930s reached heights never seen before or since. Remember that the 1920s were already in trouble before the Depression began.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Not every farmer owned the land. A <a class="gl" href="#g-tenant-farmer" title="tenant farmer: A farmer who rents land from an owner and pays with money or a share of the crop. (/TEN-ant FAR-mer/)"><strong>tenant farmer</strong></a> rented land from an owner and paid in cash or a share of the crop. A tenant had no mortgage to lose, but also no ownership to protect. When crops failed, a tenant could lose the right to farm the land whenever the owner chose to end the arrangement. Owners, tenants, and hired hands each faced the same drought with very different amounts of protection.</p>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">The Arithmetic of a Bad Year</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Here is a made-up farm, with simple numbers, to show how one dry year turns into a crisis. In a normal year, the farm sells $1,000 worth of wheat. Of that, $400 goes to the loan payment, $300 to seed and fuel, and $300 to feed and house the family. Everything is tight, but it works.</p>
+        <details class="ow-reveal"><summary>Try this in your notebook before you click: in a drought year, the farm harvests only one fifth of its normal crop, so it sells $200 of wheat. The costs stay the same. How large is the shortfall?</summary><div style="font-size: 16px; color: #1a2340; line-height: 1.6; margin-top: 10px;">The farm needs $1,000 to cover its loan, its supplies, and its family. It has $200. The shortfall is $800. Notice that the loan payment alone is $400, twice the farm's whole income for the year. A farmer who cannot cover that gap must borrow more, sell equipment, or give up land. This is how a weather problem became a debt problem, and a debt problem became a <a class="gl" href="#g-foreclosure" title="foreclosure: When a lender takes and sells property, such as a farm or a house, because the borrower cannot pay the loan. (/for-KLOHZ-er/)"><strong>foreclosure</strong></a>.</div></details>
+        <div class="ow-lab"><div class="lab-kicker">&#129514; LAB &middot; THE ARITHMETIC OF A BAD YEAR</div><p class="lab-ask">Set the harvest to the drought year from the example above, then change which bill gets paid first. Notice that every order leaves something unpaid.</p><iframe class="ow-lab-frame" src="../widgets/farm-drought-budget.html" title="The Arithmetic of a Bad Year" loading="lazy"></iframe></div>
+<h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Property and the Free Society</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Why does the idea of secure property matter so much in American thought? The founders believed that property, meaning your home, your land, and the fruits of your work, was a pillar of freedom. A person who owns something can say no to a boss, a landlord, or a ruler. A person with nothing has little to bargain with.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Economists make a related point. People work harder, invest more, and take better care of land they are sure they can keep. If property is not secure, those habits weaken. You will see this argument again in Module 7. The Dust Bowl shows the other side of it. Property rights are not only about the law. They also depend on whether a family can afford to hold on, and a farm that blows away is a farm that no deed can protect.</p>
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">The Government Responds</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The Soil <a class="gl" href="#g-conservation" title="Conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>Conservation</strong></a> Service was the answer to the dust. <a class="gl" href="#g-conservation" title="Conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>Conservation</strong></a>, the protection of natural resources like soil and water, became a national policy. Bennett's agency worked with farmers on practices meant to keep soil in place. The agency exists today under a new name, the Natural Resources <a class="gl" href="#g-conservation" title="Conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>Conservation</strong></a> Service, which Congress adopted in 1994.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">But notice what <a class="gl" href="#g-conservation" title="conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>conservation</strong></a> did not do. It did not erase anyone's debts. A farmer who had planted better and still owed the bank was still in debt. That problem would need a different set of tools, and in Lesson 6.05 you will see what the government tried.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Think like an economist about the choice to stay or go. A family deciding whether to stay faced costs on both sides. Staying meant risking another failed crop. Leaving meant giving up land, equipment, and neighbors, often with no promise of work elsewhere. There was also a trap that economists call the sunk-cost trap: the more you have already put into a farm, the harder it feels to walk away. But money already spent is gone either way, and a good decision looks forward. That is easy to say and very hard to do.</p>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The Plains also forced hard choices on families. Some stayed and endured. Others left, often with very little, for places they hoped would offer work. Those who stayed and those who left were both making decisions with terrible information. If you take one idea from this lesson, take this: the Dust Bowl was caused by weather, by farming practices, and by debt at the same time. Remove any one of them, and the story changes.</p>
+        <div class="optima-widget ow-order" id="ow-order">
+            <div class="widget-kicker">&#9889; PUT IT IN ORDER &middot; THE DUST BOWL TIMELINE</div>
+            <div class="widget-question">Click the events in the order they happened, earliest first. A wrong pick tells you it is not next yet.</div>
+            <div class="ow-pool" id="ord-pool"></div>
+            <ol class="ow-line" id="ord-line"></ol>
+            <div class="widget-feedback" id="ord-fb"></div>
+            <button class="widget-reset" id="ord-reset">Reset</button>
+        </div>
+        <div class="optima-widget ow-check">
+            <div class="widget-kicker">&#9889; CHECK YOUR UNDERSTANDING</div>
+            <div class="ow-row" data-correct="1" data-fb="Yes. Bennett points to the clearing of forests, the breaking of prairie sod, and overgrazing as the causes of the impoverishment." data-hint="Not quite. Reread the passage in Part 2 and look at what he says has taken place &quot;since&quot; certain human actions.">
+                <div class="widget-question">In his 1928 passage, what does Bennett say about when the damage to the soil took place?</div>
+                <div class="widget-options">
+                    <button data-i="0">It began with the first Dust Bowl drought in 1931.</button>
+                    <button data-i="1">It happened mostly since forests were cleared and prairie sod broken.</button>
+                    <button data-i="2">It was caused mainly by Eastern factory smoke.</button>
+                    <button data-i="3">It was too early to tell.</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <div class="ow-row" data-correct="2" data-fb="Correct. Owners risked foreclosure. Tenants risked losing access to land they never owned." data-hint="Not quite. Think about who owns the land in each case.">
+                <div class="widget-question">Why does a <a class="gl" href="#g-tenant-farmer" title="tenant farmer: A farmer who rents land from an owner and pays with money or a share of the crop. (/TEN-ant FAR-mer/)"><strong>tenant farmer</strong></a> have a different kind of risk than a farmer with a mortgage?</div>
+                <div class="widget-options">
+                    <button data-i="0">A tenant owns the land but not the crops.</button>
+                    <button data-i="1">A tenant has no loan at all.</button>
+                    <button data-i="2">A tenant has no ownership of the land to protect and can be removed more easily.</button>
+                    <button data-i="3">A tenant is always richer.</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <div class="ow-row" data-correct="0" data-fb="Right. Better soil practices helped keep the land in place, but a loan on a failing farm was still due." data-hint="Not quite. Reread the opening of &quot;The Government Responds.&quot;">
+                <div class="widget-question">Which pair best explains why the Soil <a class="gl" href="#g-conservation" title="Conservation: Protecting natural resources, such as soil and water, from waste and damage. (/kon-ser-VAY-shun/)"><strong>Conservation</strong></a> Act did not solve every farm problem?</div>
+                <div class="widget-options">
+                    <button data-i="0">It fixed erosion but not the debts farmers owed.</button>
+                    <button data-i="1">It fixed debts but not erosion.</button>
+                    <button data-i="2">It fixed everything.</button>
+                    <button data-i="3">It only applied to cities.</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 6.04 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on the Dust Bowl, foreclosure, and conservation.</div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-top: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 6.04 Primary Source Exercise</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Four questions on the Bennett and Chapline passage above. This is part of your weekly work.</div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-top: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 6.04 Assignment</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short written response. You will explain how drought, plowing, and debt worked together.</div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 14px; margin-top: 16px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">4</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 6.04 VR Lesson Resources</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">An optional immersive activity in your VR headset that puts you on the southern Plains.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128170; A THOUGHT TO CARRY FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Responsibility has a long time horizon. The grass that held the Plains had been working for centuries. The cost of removing it showed up in a decade. As you study economics, practice asking what a choice costs not only this year, but five and ten years later.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 6.04 &middot; The Dust Bowl</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  function scope(el) { return el.closest('.optima-widget'); }
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (say) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+      return;
+    }
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = scope(reset);
+      if (!w) return;
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'right', 'wrong'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = scope(rBtn);
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.getAttribute('data-response') || '';
+      fb.classList.add('show');
+      return;
+    }
+    var cBtn = e.target.closest('.ow-check .ow-row .widget-options button');
+    if (cBtn) {
+      var row = cBtn.closest('.ow-row');
+      var good = parseInt(row.getAttribute('data-correct'), 10) === parseInt(cBtn.getAttribute('data-i'), 10);
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('right', 'wrong'); });
+      cBtn.classList.add(good ? 'right' : 'wrong');
+      var rf = row.querySelector('.widget-feedback');
+      rf.innerHTML = good ? row.getAttribute('data-fb') : (row.getAttribute('data-hint') || 'Not quite. Try again.');
+      rf.classList.add('show');
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  window.addEventListener('message', function (e) {
+    if (!e.data || !e.data.optimaWidgetHeight) return;
+    document.querySelectorAll('iframe.ow-lab-frame').forEach(function (f) {
+      if (f.contentWindow === e.source) f.style.height = (e.data.optimaWidgetHeight + 8) + 'px';
+    });
+  });
+
+  var EVENTS = [
+    { n: 1, t: 'Bennett and Chapline publish a federal circular warning that soil erosion is a national menace.', w: 'April 1928' },
+    { n: 2, t: 'A serious drought begins on the southern Plains.', w: '1931' },
+    { n: 3, t: 'Black Sunday: a wall of dust, 500 to 600 feet tall, reaches Dodge City.', w: 'April 14, 1935' },
+    { n: 4, t: 'Congress passes the Soil Conservation Act and creates the Soil Conservation Service.', w: 'April 27, 1935' },
+    { n: 5, t: 'Congress renames the agency the Natural Resources Conservation Service.', w: '1994' }
+  ];
+  var SHOWN = [3, 5, 1, 4, 2];
+  var next = 1;
+  var pool = document.getElementById('ord-pool'), line = document.getElementById('ord-line'), fb = document.getElementById('ord-fb');
+  function build() {
+    next = 1; pool.innerHTML = ''; line.innerHTML = ''; fb.classList.remove('show'); fb.textContent = '';
+    SHOWN.forEach(function (n) {
+      var ev = EVENTS[n - 1], b = document.createElement('button');
+      b.type = 'button'; b.textContent = ev.t; b.setAttribute('data-n', n);
+      pool.appendChild(b);
+    });
+  }
+  pool.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var n = parseInt(b.getAttribute('data-n'), 10);
+    if (n === next) {
+      var ev = EVENTS[n - 1], li = document.createElement('li');
+      li.innerHTML = '<span>' + ev.t + '<span class="ow-when">' + ev.w + '</span></span>';
+      line.appendChild(li); pool.removeChild(b); next++;
+      if (next > EVENTS.length) {
+        fb.textContent = 'That is the whole sequence. Notice the gap: the warning came in 1928, and the law came only after the dust reached Washington.';
+        fb.classList.add('show');
+      } else { fb.classList.remove('show'); }
+    } else {
+      b.classList.add('shake');
+      setTimeout(function () { b.classList.remove('shake'); }, 500);
+      fb.textContent = 'Not the next one yet. Ask what had to come first for this event to make sense.';
+      fb.classList.add('show');
+    }
+  });
+  document.getElementById('ord-reset').addEventListener('click', build);
+  build();
+})();
+</script>
+
+</body>
+</html>

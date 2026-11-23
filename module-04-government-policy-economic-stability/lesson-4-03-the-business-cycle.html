@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 4.03</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+</style>
+<style>
+    details.ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    details.ow-reveal summary { cursor: pointer; font-size: 16px; color: #0E1C42; line-height: 1.5; }
+    details.ow-reveal .ow-reveal-body { margin-top: 10px; font-size: 15px; color: #1a2340; line-height: 1.6; border-left: 3px solid #C7922C; padding-left: 12px; }
+    .ow-match .ow-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 10px 0; }
+    @media (max-width: 640px) { .ow-match .ow-cols { grid-template-columns: 1fr; } }
+    .ow-match .ow-col { display: flex; flex-direction: column; gap: 8px; }
+    .ow-match .ow-col button, .ow-order .ow-pool button { text-align: left; background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #0E1C42; cursor: pointer; font-family: inherit; line-height: 1.45; transition: all 0.15s; }
+    .ow-match .ow-col button:hover:enabled, .ow-order .ow-pool button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-match .ow-col button.picked { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .ow-match .ow-col button.done { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; cursor: default; }
+    .ow-match .ow-col button.shake, .ow-order .ow-pool button.shake { background: #FDECEC; border-color: #C0392B; }
+    .ow-order .ow-pool { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .ow-order ol.ow-line { margin: 10px 0 0 0; padding: 0; list-style: none; counter-reset: ow; }
+    .ow-order ol.ow-line li { counter-increment: ow; display: flex; gap: 12px; align-items: flex-start; background: #D8F0DD; border: 1px solid #2A9D5C; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 15px; color: #1A6B3D; line-height: 1.45; }
+    .ow-order ol.ow-line li:before { content: counter(ow); min-width: 24px; height: 24px; border-radius: 50%; background: #2A9D5C; color: #FFFFFF; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ow-order .ow-when { display: block; font-size: 13px; color: #2d6a47; margin-top: 2px; }
+</style>
+<style>
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════
+
+     WHAT IT DOES
+       Adds a "Listen" player that reads the page aloud using the browser's
+       built-in Web Speech API (no accounts, no API keys, works offline once
+       the page is loaded). The paragraph currently being read is highlighted
+       in pale gold and scrolled into view. Works inside a Canvas iframe.
+
+     WHERE TO PASTE
+       Into any GitHub-hosted Optima lesson page (the full-HTML-document kind,
+       NOT Canvas RCE pages — the RCE strips <script>). Paste this whole block
+       just inside the body wrapper, right BEFORE the first content card.
+
+     OPTIONS
+       • Add  data-ra-skip  to any element the reader should NOT read
+         (e.g. the local preview banner, decorative text, answer keys).
+       • Add  data-readaloud-root  to one container to limit reading to it.
+         Default scope: the .canvas-frame wrapper, else <body>.
+
+     NOTES
+       • The player never reads itself, <button> labels, or hidden elements
+         (so unrevealed widget feedback stays unread until shown).
+       • If the browser has no speech voices, the player disables itself
+         with a friendly message instead of breaking the page.
+-->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 4</div>
+        <div style="font-size: 12px; color: #666;">Government Policy and Economic Stability</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 4.03</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">The Business Cycle</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 4.03</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">The Business Cycle</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Why does the economy never just stay good?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Fiscal and monetary policy don't operate in a vacuum &mdash; they're constant responses to a natural rhythm economists call the <strong>business cycle</strong>: peak, contraction, trough, expansion, repeat.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> describe the four phases of the business cycle and what happens in each.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain how inflation affects fixed-income households, savers, and debtors differently.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> describe hyperinflation and why it is considered catastrophic rather than just "high inflation."</div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        
+    <div data-gl-box="1" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin: 0 0 20px 0;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-annuity" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Annuity</strong> <span style="color: #6b7a99; font-size: 14px;">/uh-NOO-ih-tee/</span><button class="gl-speak" type="button" data-say="annuity" aria-label="Hear how to say Annuity" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A contract that pays a person a steady income, often in retirement.</div></div>
+            <div id="g-budget-deficit" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Budget Deficit</strong> <span style="color: #6b7a99; font-size: 14px;">/BUJ-it DEF-ih-sit/</span><button class="gl-speak" type="button" data-say="budget deficit" aria-label="Hear how to say Budget Deficit" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">What happens when the government spends more than it collects in a year.</div></div>
+            <div id="g-debt-to-gdp-ratio" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Debt-to-GDP Ratio</strong> <span style="color: #6b7a99; font-size: 14px;">/det too jee-dee-PEE RAY-shee-oh/</span><button class="gl-speak" type="button" data-say="debt to G D P ratio" aria-label="Hear how to say Debt-to-GDP Ratio" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The national debt compared with the size of the economy, shown as a percentage.</div></div>
+            <div id="g-national-debt" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">National Debt</strong> <span style="color: #6b7a99; font-size: 14px;">/NASH-un-ul det/</span><button class="gl-speak" type="button" data-say="national debt" aria-label="Hear how to say National Debt" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The total of all past deficits that have not yet been paid back.</div></div>
+            <div id="g-peak" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Peak</strong> <span style="color: #6b7a99; font-size: 14px;">/peek/</span><button class="gl-speak" type="button" data-say="peak" aria-label="Hear how to say Peak" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The high point of the business cycle, when production and jobs are at their highest.</div></div>
+            <div id="g-transfer-payment" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Transfer Payment</strong> <span style="color: #6b7a99; font-size: 14px;">/TRANS-fur PAY-ment/</span><button class="gl-speak" type="button" data-say="transfer payment" aria-label="Hear how to say Transfer Payment" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Money the government moves to people without getting a good or service in return.</div></div>
+            <div id="g-trough" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Trough</strong> <span style="color: #6b7a99; font-size: 14px;">/trawf/</span><button class="gl-speak" type="button" data-say="trough" aria-label="Hear how to say Trough" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The low point of the business cycle, just before recovery begins.</div></div>
+    </div>
+<!-- gl-added-m1-m5 -->
+<div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; FOUR PHASES, ONE RECURRING PATTERN</div>
+
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">Do you think the economy is currently closer to a peak, a trough, or somewhere in the middle? (No wrong answer &mdash; this is about noticing, not being right.)</div>
+            <div class="widget-options">
+                <button data-response="Peaks feel like prosperity but carry real vulnerability &mdash; watch for that tension in today's reading.">&#128200; Feels like a peak</button>
+                <button data-response="Troughs are painful but also where the excesses of the previous expansion get cleared out, setting up the next recovery.">&#128201; Feels like a trough</button>
+                <button data-response="That honest uncertainty is normal &mdash; even economists disagree in real time about exactly where in the cycle the economy sits.">&#129300; Genuinely not sure</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">The Four Phases</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">At the <strong><a class="gl" href="#g-peak" title="peak: The high point of the business cycle, when production and jobs are at their highest. (/peek/)">peak</a></strong>, production and employment sit near their maximum, but demand outpacing supply creates <strong>bottlenecks</strong> and inflationary pressure &mdash; the housing <a class="gl" href="#g-peak" title="peak: The high point of the business cycle, when production and jobs are at their highest. (/peek/)"><strong>peak</strong></a> before 2008 is a textbook example of a <strong>precarious</strong> high point. <strong>Contraction</strong> follows once demand slows: layoffs rise, spending falls, and a recession is technically two consecutive <strong>quarters</strong> of negative GDP growth (the Great Depression and the 2007-2009 Great Recession are the starkest U.S. examples). The <strong><a class="gl" href="#g-trough" title="trough: The low point of the business cycle, just before recovery begins. (/trawf/)">trough</a></strong> is the low point, where GDP is <strong>stagnant</strong> but excesses from the previous expansion finally clear &mdash; 2009 is the <a class="gl" href="#g-trough" title="trough: The low point of the business cycle, just before recovery begins. (/trawf/)"><strong>trough</strong></a> that set up over a decade of subsequent growth. <strong>Expansion</strong> is the recovery: GDP rises, unemployment falls, confidence returns, as it did from 2009 to early 2020, the longest U.S. expansion on record. Eventually expansion runs hot enough to create new inflationary pressure, and the cycle turns toward another <a class="gl" href="#g-peak" title="peak: The high point of the business cycle, when production and jobs are at their highest. (/peek/)"><strong>peak</strong></a>.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Inflation Does Not Hit Everyone the Same Way</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Inflation erodes the <strong>real value</strong> of money if wages don't keep pace. It hits fixed-income households hardest: retirees relying on private <strong><a class="gl" href="#g-annuity" title="annuity: A contract that pays a person a steady income, often in retirement. (/uh-NOO-ih-tee/)">annuities</a></strong> without automatic cost-of-living increases lose purchasing power steadily, even though Social Security itself does adjust. It changes saving behavior, pushing money toward <strong>equities</strong> or other assets expected to outpace inflation, which can fuel <strong>speculative</strong> bubbles like the pre-2008 housing market. It creates uncertainty for businesses trying to plan when costs fluctuate <strong>erratically</strong>. And it favors debtors over lenders: someone repaying a <strong>fixed-rate mortgage</strong> during high inflation is effectively repaying less in real terms than they borrowed, while the lender loses purchasing power on what's repaid.</p>
+
+        <div class="optima-widget ow-commit">
+            <div class="widget-kicker">&#9889; COMMIT, THEN CHECK &middot; WHO COMES OUT AHEAD?</div>
+            <div class="widget-question">During a stretch of high inflation, a family keeps making the same fixed-rate mortgage payment every month. Who comes out ahead, the family or the lender?</div>
+            <details class="ow-reveal">
+                <summary>In your notebook, pick one and explain why in a sentence. Then click here to check your thinking.</summary>
+                <div class="ow-reveal-body">The family. Inflation means each dollar buys less, so the fixed payments are worth less in real terms than the money the family borrowed. The lender loses purchasing power on what is repaid. Inflation tends to favor debtors over lenders.</div>
+            </details>
+            <button class="widget-reset">Reset</button>
+        </div>
+<!-- ow-added-m1-m5 -->
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">When Inflation Breaks: Hyperinflation</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The Federal Reserve generally targets about 2% annual inflation as healthy. <strong>Hyperinflation</strong> is a different order of magnitude entirely: in 1920s Weimar Germany, prices doubled every few days; in 2000s Zimbabwe, a 100-trillion-dollar banknote became nearly worthless. In both cases, savings evaporated, wages could not keep pace, and people resorted to <strong>bartering</strong> or foreign currency because their own money had lost credibility. The U.S. faced a milder but still severe version in the early 1980s, when Federal Reserve Chairman Paul Volcker raised interest rates above 15% to break double-digit inflation &mdash; a policy that caused a sharp recession but restored long-term price stability.</p>
+
+        <div class="flip-grid" style="margin-top: 18px;">
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Peak</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Highest point of activity; full employment and strong revenue, but inflationary pressure and bottlenecks building underneath.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Contraction</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Demand falls, production cuts back, unemployment rises. Two straight quarters of negative GDP growth defines a recession.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Trough</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">The low point. Painful, but excesses clear out and conditions form for renewed growth.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Expansion</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">GDP rises, unemployment falls, confidence returns, until the economy runs hot enough to head toward the next peak.</div></div></div>
+        </div>
+        <button class="widget-reset" style="margin-top:14px;">Reset all cards</button>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; KEY VOCABULARY</div>
+        <p style="font-size: 16px; color: #1a2340; line-height: 1.7; margin: 0;">
+        <strong>Business Cycle</strong> &mdash; the recurring pattern of economic growth and decline through expansion, peak, contraction, and trough.<br>
+        <strong>Downturn</strong> &mdash; a period when economic activity slows.<br>
+        <strong>Bottleneck</strong> &mdash; a constraint in the production or supply process that limits output.<br>
+        <strong>Precarious</strong> &mdash; an unstable or risky economic situation that could easily worsen.<br>
+        <strong>Quarter</strong> &mdash; a three-month period used to measure economic performance.<br>
+        <strong>Stagnant</strong> &mdash; a condition with little or no growth in output, jobs, or income.<br>
+        <strong>Real Value</strong> &mdash; the purchasing power of money after adjusting for inflation.<br>
+        <strong>Annuities</strong> &mdash; financial products providing regular fixed payments, often for retirement.<br>
+        <strong>Equities</strong> &mdash; shares of ownership in a company.<br>
+        <strong>Speculative Money</strong> &mdash; capital invested in high-risk assets hoping for large but uncertain returns.<br>
+        <strong>Erratically</strong> &mdash; in an unpredictable or irregular manner.<br>
+        <strong>Fixed-Rate Mortgage</strong> &mdash; a home loan where the interest rate stays the same throughout repayment.<br>
+        <strong>Hyperinflation</strong> &mdash; an extreme, rapid rise in prices that severely erodes the value of money.<br>
+        <strong>Bartering</strong> &mdash; the direct exchange of goods or services without money.
+        </p>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 4.03 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on the business cycle and inflation.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; CARRY THIS FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Next time you hear an economic news story, try placing it within one of the four phases. Next lesson turns to how governments make policy choices about externalities and public goods that the business cycle alone doesn't cover.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 4.03 &middot; The Business Cycle</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      document.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      document.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      document.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function data(w) { return JSON.parse(w.querySelector('script.ow-data').textContent); }
+  function shake(b) { b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 500); }
+
+  document.querySelectorAll('.optima-widget.ow-match').forEach(function (w) {
+    var d = data(w), L = w.querySelector('.ow-left'), R = w.querySelector('.ow-right'), fb = w.querySelector('.widget-feedback');
+    var picked = null, done = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      picked = null; done = 0; L.innerHTML = ''; R.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.pairs.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p.l; b.setAttribute('data-k', i); L.appendChild(b); });
+      d.order.forEach(function (i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.pairs[i].r; b.setAttribute('data-k', i); R.appendChild(b); });
+    }
+    L.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      L.querySelectorAll('button').forEach(function (x) { x.classList.remove('picked'); });
+      b.classList.add('picked'); picked = b;
+    });
+    R.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      if (!picked) { say('Pick an item on the left first.'); return; }
+      if (picked.getAttribute('data-k') === b.getAttribute('data-k')) {
+        picked.classList.remove('picked'); picked.classList.add('done'); b.classList.add('done'); picked = null; done++;
+        say(done === d.pairs.length ? d.done : 'That pair fits.');
+      } else {
+        shake(b); say('Not that one. Reread the section above and try another.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.querySelectorAll('.optima-widget.ow-order').forEach(function (w) {
+    var d = data(w), pool = w.querySelector('.ow-pool'), line = w.querySelector('.ow-line'), fb = w.querySelector('.widget-feedback');
+    var next = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      next = 0; pool.innerHTML = ''; line.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.shown.forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.events[n].t; b.setAttribute('data-n', n); pool.appendChild(b); });
+    }
+    pool.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var n = parseInt(b.getAttribute('data-n'), 10);
+      if (n === next) {
+        var li = document.createElement('li'), s = document.createElement('span');
+        s.appendChild(document.createTextNode(d.events[n].t));
+        if (d.events[n].w) { var wh = document.createElement('span'); wh.className = 'ow-when'; wh.textContent = d.events[n].w; s.appendChild(wh); }
+        li.appendChild(s); line.appendChild(li); pool.removeChild(b); next++;
+        if (next >= d.events.length) { say(d.done); } else { fb.classList.remove('show'); }
+      } else {
+        shake(b); say('Not the next one yet. Ask what has to come first.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('.widget-reset');
+    if (!r) return;
+    var w = r.closest('.optima-widget');
+    if (w) w.querySelectorAll('details.ow-reveal').forEach(function (d) { d.open = false; });
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (!say) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  });
+})();
+</script>
+</body>
+</html>

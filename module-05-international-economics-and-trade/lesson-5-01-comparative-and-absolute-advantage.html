@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 5.01</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+</style>
+<style>
+    .ow-ricardo .rc-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; }
+    .ow-ricardo .rc-row label { display: block; font-size: 15px; color: #0E1C42; margin-bottom: 6px; }
+    .ow-ricardo .rc-row input[type=range] { width: 100%; }
+    .ow-ricardo .rc-row output { display: block; font-size: 14px; color: #1B6A94; margin-top: 4px; }
+    .ow-ricardo table.rc-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; color: #1a2340; background: #FFFFFF; }
+    .ow-ricardo table.rc-table th { background: #0E1C42; color: #FFFFFF; text-align: left; padding: 8px 12px; font-size: 14px; font-weight: normal; }
+    .ow-ricardo table.rc-table td { border: 1px solid #D0D9E8; padding: 8px 12px; }
+    .ow-ricardo table.rc-table tr.rc-total td { background: #E8F6FB; }
+    .ow-ricardo table.rc-table tr.rc-base td { color: #4a5575; }
+</style>
+<style>
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════
+
+     WHAT IT DOES
+       Adds a "Listen" player that reads the page aloud using the browser's
+       built-in Web Speech API (no accounts, no API keys, works offline once
+       the page is loaded). The paragraph currently being read is highlighted
+       in pale gold and scrolled into view. Works inside a Canvas iframe.
+
+     WHERE TO PASTE
+       Into any GitHub-hosted Optima lesson page (the full-HTML-document kind,
+       NOT Canvas RCE pages — the RCE strips <script>). Paste this whole block
+       just inside the body wrapper, right BEFORE the first content card.
+
+     OPTIONS
+       • Add  data-ra-skip  to any element the reader should NOT read
+         (e.g. the local preview banner, decorative text, answer keys).
+       • Add  data-readaloud-root  to one container to limit reading to it.
+         Default scope: the .canvas-frame wrapper, else <body>.
+
+     NOTES
+       • The player never reads itself, <button> labels, or hidden elements
+         (so unrevealed widget feedback stays unread until shown).
+       • If the browser has no speech voices, the player disables itself
+         with a friendly message instead of breaking the page.
+-->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 5</div>
+        <div style="font-size: 12px; color: #666;">International Economics and Trade</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 5.01</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Comparative and Absolute Advantage</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 5.01</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Comparative and Absolute Advantage</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Why does Japan, with almost no natural resources, thrive in global trade?</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Module 5 opens international economics with the question at the heart of all trade: why do nations exchange goods instead of trying to make everything themselves? The answer runs through two ideas: <strong>absolute advantage</strong> and <strong>comparative advantage</strong>.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish absolute advantage from comparative advantage.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why a country can benefit from trade even without being "best" at anything.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> trace how specialization and trade grow the total "economic pie."</div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        
+    <div data-gl-box="1" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin: 0 0 20px 0;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-absolute-advantage" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Absolute Advantage</strong> <span style="color: #6b7a99; font-size: 14px;">/AB-suh-loot ad-VAN-tij/</span><button class="gl-speak" type="button" data-say="absolute advantage" aria-label="Hear how to say Absolute Advantage" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The ability to produce more of a good with the same resources than another producer can.</div></div>
+            <div id="g-cap-and-trade" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Cap-and-Trade</strong> <span style="color: #6b7a99; font-size: 14px;">/kap and trayd/</span><button class="gl-speak" type="button" data-say="cap and trade" aria-label="Hear how to say Cap-and-Trade" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A system that puts a limit on total pollution and lets companies buy and sell permits to pollute.</div></div>
+            <div id="g-comparative-advantage" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Comparative Advantage</strong> <span style="color: #6b7a99; font-size: 14px;">/kum-PAIR-uh-tiv ad-VAN-tij/</span><button class="gl-speak" type="button" data-say="comparative advantage" aria-label="Hear how to say Comparative Advantage" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The ability to produce a good at a lower opportunity cost than another producer.</div></div>
+            <div id="g-interdependence" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Interdependence</strong> <span style="color: #6b7a99; font-size: 14px;">/in-ter-dih-PEN-dens/</span><button class="gl-speak" type="button" data-say="interdependence" aria-label="Hear how to say Interdependence" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A condition in which people or countries rely on one another.</div></div>
+            <div id="g-pigovian-tax" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Pigovian Tax</strong> <span style="color: #6b7a99; font-size: 14px;">/pih-GOH-vee-un taks/</span><button class="gl-speak" type="button" data-say="pigovian tax" aria-label="Hear how to say Pigovian Tax" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A tax that makes a polluter pay closer to the true cost of the harm it causes.</div></div>
+            <div id="g-rationing" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Rationing</strong> <span style="color: #6b7a99; font-size: 14px;">/RASH-uh-ning/</span><button class="gl-speak" type="button" data-say="rationing" aria-label="Hear how to say Rationing" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Limiting how much of a good each person can get when there is not enough to go around.</div></div>
+            <div id="g-specialization" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Specialization</strong> <span style="color: #6b7a99; font-size: 14px;">/spesh-uh-lih-ZAY-shun/</span><button class="gl-speak" type="button" data-say="specialization" aria-label="Hear how to say Specialization" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Focusing on the work you do best and trading for the rest.</div></div>
+            <div id="g-subsidy" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Subsidy</strong> <span style="color: #6b7a99; font-size: 14px;">/SUB-sih-dee/</span><button class="gl-speak" type="button" data-say="subsidy" aria-label="Hear how to say Subsidy" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Money the government gives to producers to help lower their costs.</div></div>
+    </div>
+<!-- gl-added-m1-m5 -->
+<div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; TWO KINDS OF ADVANTAGE</div>
+
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">If you're genuinely better than a friend at every single subject in school, does it still make sense to split group project tasks? (No wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="That's exactly the comparative advantage insight: even the most capable person benefits from focusing where their relative edge is biggest and letting others handle the rest.">&#129309; Yes, splitting still makes sense</button>
+                <button data-response="That instinct is what absolute advantage alone would predict &mdash; but it turns out to be wrong once you factor in opportunity cost, which is exactly today's twist.">&#9995;&#65039; No, just do it all yourself</button>
+                <button data-response="That intuition is exactly right, and today's reading gives you the economic reasoning (opportunity cost) behind why it's right.">&#129300; Depends on time, not just skill</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Absolute Advantage: Who Produces More</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A country has <strong><a class="gl" href="#g-absolute-advantage" title="absolute advantage: The ability to produce more of a good with the same resources than another producer can. (/AB-suh-loot ad-VAN-tij/)">absolute advantage</a></strong> when it produces more of a good with the same resources than another country can &mdash; usually from a natural edge like <strong>petroleum</strong> reserves (Saudi Arabia) or ideal climate for coffee (Colombia). It's a simple, direct measure of raw efficiency. But <a class="gl" href="#g-absolute-advantage" title="absolute advantage: The ability to produce more of a good with the same resources than another producer can. (/AB-suh-loot ad-VAN-tij/)"><strong>absolute advantage</strong></a> alone can't explain real trade patterns: if it were the whole story, the most efficient countries would produce everything and less efficient countries would be shut out entirely. That's not what happens, which is where the more powerful idea comes in.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Comparative Advantage: Who Gives Up the Least</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong><a class="gl" href="#g-comparative-advantage" title="comparative advantage: The ability to produce a good at a lower opportunity cost than another producer. (/kum-PAIR-uh-tiv ad-VAN-tij/)">Comparative advantage</a></strong> is based on <strong>opportunity cost</strong>, not raw output. David Ricardo's classic 1800s example: Portugal is more efficient than England at producing both wine and cloth, but its edge is bigger in wine. England gives up less by making cloth than by making wine. So both countries gain when Portugal specializes in wine and England specializes in cloth and they trade &mdash; even though Portugal could out-produce England at everything. <a class="gl" href="#g-comparative-advantage" title="comparative advantage: The ability to produce a good at a lower opportunity cost than another producer. (/kum-PAIR-uh-tiv ad-VAN-tij/)"><strong>Comparative advantage</strong></a> means being the "least bad" at something relative to your own alternatives, not the literal best at anything.</p>
+
+        <div class="optima-widget ow-ricardo">
+            <div class="widget-kicker">&#9889; TRY IT &middot; WHO SHOULD MAKE WHAT?</div>
+            <div class="widget-question">These numbers are made up for practice. In one day, Country A can make 12 wine or 6 cloth. Country B can make 4 wine or 4 cloth. Country A is better at both. Each slider sets what share of that country's day goes to cloth; the rest goes to wine. The 50/50 plan is the starting point. Can the two countries together make more of both?</div>
+            <div class="rc-row"><label for="rc-a">Country A: share of its day spent on cloth</label><input type="range" id="rc-a" min="0" max="100" step="25" value="50" /><output id="rc-a-out"></output></div>
+            <div class="rc-row"><label for="rc-b">Country B: share of its day spent on cloth</label><input type="range" id="rc-b" min="0" max="100" step="25" value="50" /><output id="rc-b-out"></output></div>
+            <table class="rc-table">
+                <tr><th></th><th>Wine</th><th>Cloth</th></tr>
+                <tr><td>Country A makes</td><td id="rc-aw"></td><td id="rc-ac"></td></tr>
+                <tr><td>Country B makes</td><td id="rc-bw"></td><td id="rc-bc"></td></tr>
+                <tr class="rc-total"><td>Together</td><td id="rc-tw"></td><td id="rc-tc"></td></tr>
+                <tr class="rc-base"><td>Together at 50/50</td><td>8</td><td>5</td></tr>
+            </table>
+            <div class="widget-feedback show" id="rc-msg"></div>
+            <button class="widget-reset" id="rc-reset">Reset</button>
+        </div>
+<!-- ow-added-m1-m5 -->
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Real Nations, Real Specialization</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The U.S. specializes in high-tech goods thanks to <strong>capital investment</strong> and an educated workforce; India in software services thanks to a large pool of English-speaking, lower-cost labor; Brazil in agriculture thanks to climate. Japan is the sharpest example: it imports almost all its own oil and raw materials, yet became one of the world's most advanced economies by finding its <strong>niche</strong> in automobiles, electronics, and precision machinery, then trading manufactured goods for the resources it lacks. Singapore, with almost no land or raw materials at all, became a global trading hub through <strong><a class="gl" href="#g-specialization" title="specialization: Focusing on the work you do best and trading for the rest. (/spesh-uh-lih-ZAY-shun/)">specialization</a></strong> in shipping, finance, and technology &mdash; proof that <a class="gl" href="#g-comparative-advantage" title="comparative advantage: The ability to produce a good at a lower opportunity cost than another producer. (/kum-PAIR-uh-tiv ad-VAN-tij/)"><strong>comparative advantage</strong></a> is about efficiency and focus, not natural endowment.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">What Specialization Actually Buys You</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">A smartphone's supply chain shows <strong>efficiency gains</strong> in action: Taiwan leads in <strong>semiconductor</strong> design, South Korea in screens, the U.S. in software, China in assembly and <strong>logistics</strong>. No single country is "best" at every stage, but the finished product is more advanced and affordable than any one nation could produce alone. This is what economists mean by growing the "economic pie" through <strong><a class="gl" href="#g-interdependence" title="interdependence: A condition in which people or countries rely on one another. (/in-ter-dih-PEN-dens/)">interdependence</a></strong> &mdash; though the gains aren't evenly spread: domestic industries that face new import competition (U.S. textile and steel workers, for example) can genuinely suffer, which is why economists generally pair praise for trade's overall gains with support for policies that help displaced workers adjust.</p>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; ABSOLUTE OR COMPARATIVE?</div>
+            <div class="widget-question">Which concept does each example best illustrate?</div>
+
+            <div class="widget-row" data-correct="0" data-fb="Right &mdash; producing more with the same inputs is a direct measure of absolute advantage." data-hint="Ask: is this about raw output, or about what's given up?">
+                <div class="widget-row-prompt">1. Country A produces 50 tons of steel with the same labor and machinery that Country B uses to produce only 30 tons.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Absolute advantage</button>
+                    <button data-choice="1">Comparative advantage</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Right &mdash; Portugal is more efficient at both goods, but specializes where its opportunity cost is lowest. That's comparative advantage." data-hint="Ask: is this country the literal best at everything, and does it specialize anyway based on what it gives up?">
+                <div class="widget-row-prompt">2. Portugal, though more efficient at producing both wine and cloth than England, specializes in wine because its opportunity cost there is lower.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Absolute advantage</button>
+                    <button data-choice="1">Comparative advantage</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Right &mdash; Japan lacks the raw resources for absolute advantage in energy, yet thrives by specializing where its relative efficiency is highest." data-hint="Ask: does this country lack natural resources yet still succeed through specialization?">
+                <div class="widget-row-prompt">3. Japan, despite importing almost all of its oil and raw materials, becomes a world leader in automobiles and electronics.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Absolute advantage</button>
+                    <button data-choice="1">Comparative advantage</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; KEY VOCABULARY</div>
+        <p style="font-size: 16px; color: #1a2340; line-height: 1.7; margin: 0;">
+        <strong>Absolute Advantage</strong> &mdash; the ability to produce more of a good with the same resources than another producer.<br>
+        <strong>Comparative Advantage</strong> &mdash; the ability to produce a good at a lower opportunity cost than another, even if less efficient overall.<br>
+        <strong>Petroleum</strong> &mdash; a naturally occurring liquid fossil fuel, refined into gasoline, diesel, and plastics.<br>
+        <strong>Niche</strong> &mdash; a specialized segment of a market where a product or business meets specific needs.<br>
+        <strong>Opportunity Cost</strong> &mdash; the value of the next-best alternative given up when a choice is made.<br>
+        <strong>Specialization</strong> &mdash; focusing on producing a limited range of goods to increase efficiency.<br>
+        <strong>Efficiency Gains</strong> &mdash; improvements allowing more output with the same or fewer resources.<br>
+        <strong>Capital Investment</strong> &mdash; money spent on machinery, technology, or infrastructure to increase future production.<br>
+        <strong>Semiconductor</strong> &mdash; a material, often silicon, used to make electronic circuits and microchips.<br>
+        <strong>Logistics</strong> &mdash; the planning and coordination of moving goods or resources efficiently.<br>
+        <strong>Interdependence</strong> &mdash; mutual reliance between people, businesses, or countries for goods or resources.
+        </p>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 5.01 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on absolute and comparative advantage.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; CARRY THIS FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Next time you check where a product was made, try to guess what comparative advantage that country is drawing on. Next lesson asks what happens when governments put up barriers to this kind of trade.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 5.01 &middot; Comparative and Absolute Advantage</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var a = document.getElementById('rc-a'), b = document.getElementById('rc-b');
+  if (!a || !b) return;
+  function el(id) { return document.getElementById(id); }
+  function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+  function render() {
+    var xa = parseInt(a.value, 10) / 100, xb = parseInt(b.value, 10) / 100;
+    var aw = 12 * (1 - xa), ac = 6 * xa, bw = 4 * (1 - xb), bc = 4 * xb;
+    var tw = aw + bw, tc = ac + bc;
+    el('rc-a-out').textContent = a.value + '% cloth';
+    el('rc-b-out').textContent = b.value + '% cloth';
+    el('rc-aw').textContent = fmt(aw); el('rc-ac').textContent = fmt(ac);
+    el('rc-bw').textContent = fmt(bw); el('rc-bc').textContent = fmt(bc);
+    el('rc-tw').textContent = fmt(tw); el('rc-tc').textContent = fmt(tc);
+    var msg;
+    if (tw >= 8 && tc >= 5 && (tw > 8 || tc > 5)) {
+      msg = 'More than the 50/50 plan in at least one good, and no less of the other. Notice who makes the cloth. Country B gives up 1 wine for each cloth. Country A gives up 2 wine for each cloth. The country that gives up less should make the cloth.';
+    } else if (tw === 8 && tc === 5) {
+      msg = 'This is the 50/50 plan: 8 wine and 5 cloth together. Try moving a slider.';
+    } else {
+      msg = 'Less than the 50/50 plan in at least one good. Ask which country gives up less wine to make a cloth, and try giving that country more of the cloth work.';
+    }
+    el('rc-msg').textContent = msg; el('rc-msg').classList.add('show');
+  }
+  a.addEventListener('input', render); b.addEventListener('input', render);
+  el('rc-reset').addEventListener('click', function () { a.value = 50; b.value = 50; render(); setTimeout(render, 0); });
+  render();
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (!say) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Economics Honors &mdash; Lesson 4.01</title>
+<style>
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+    .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback.show { display: block; }
+    .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+    .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+    .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FDF3E3; }
+</style>
+<style>
+    details.ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    details.ow-reveal summary { cursor: pointer; font-size: 16px; color: #0E1C42; line-height: 1.5; }
+    details.ow-reveal .ow-reveal-body { margin-top: 10px; font-size: 15px; color: #1a2340; line-height: 1.6; border-left: 3px solid #C7922C; padding-left: 12px; }
+    .ow-match .ow-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 10px 0; }
+    @media (max-width: 640px) { .ow-match .ow-cols { grid-template-columns: 1fr; } }
+    .ow-match .ow-col { display: flex; flex-direction: column; gap: 8px; }
+    .ow-match .ow-col button, .ow-order .ow-pool button { text-align: left; background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #0E1C42; cursor: pointer; font-family: inherit; line-height: 1.45; transition: all 0.15s; }
+    .ow-match .ow-col button:hover:enabled, .ow-order .ow-pool button:hover { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-match .ow-col button.picked { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .ow-match .ow-col button.done { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; cursor: default; }
+    .ow-match .ow-col button.shake, .ow-order .ow-pool button.shake { background: #FDECEC; border-color: #C0392B; }
+    .ow-order .ow-pool { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .ow-order ol.ow-line { margin: 10px 0 0 0; padding: 0; list-style: none; counter-reset: ow; }
+    .ow-order ol.ow-line li { counter-increment: ow; display: flex; gap: 12px; align-items: flex-start; background: #D8F0DD; border: 1px solid #2A9D5C; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 15px; color: #1A6B3D; line-height: 1.45; }
+    .ow-order ol.ow-line li:before { content: counter(ow); min-width: 24px; height: 24px; border-radius: 50%; background: #2A9D5C; color: #FFFFFF; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ow-order .ow-when { display: block; font-size: 13px; color: #2d6a47; margin-top: 2px; }
+</style>
+<style>
+    a.gl { color: #0E1C42; text-decoration: none; border-bottom: 1.5px dotted #1B6A94; cursor: help; }
+    a.gl:hover { background: #E8F6FB; }
+    .gl-speak { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 50%; width: 26px; height: 26px; font-size: 13px; cursor: pointer; margin-left: 6px; padding: 0; line-height: 1; }
+    .gl-speak:hover { background: #E8F6FB; border-color: #55C8E8; }
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     OPTIMA READ-ALOUD PLAYER — drop-in snippet for GitHub-hosted lesson pages
+     ═══════════════════════════════════════════════════════════════════════
+
+     WHAT IT DOES
+       Adds a "Listen" player that reads the page aloud using the browser's
+       built-in Web Speech API (no accounts, no API keys, works offline once
+       the page is loaded). The paragraph currently being read is highlighted
+       in pale gold and scrolled into view. Works inside a Canvas iframe.
+
+     WHERE TO PASTE
+       Into any GitHub-hosted Optima lesson page (the full-HTML-document kind,
+       NOT Canvas RCE pages — the RCE strips <script>). Paste this whole block
+       just inside the body wrapper, right BEFORE the first content card.
+
+     OPTIONS
+       • Add  data-ra-skip  to any element the reader should NOT read
+         (e.g. the local preview banner, decorative text, answer keys).
+       • Add  data-readaloud-root  to one container to limit reading to it.
+         Default scope: the .canvas-frame wrapper, else <body>.
+
+     NOTES
+       • The player never reads itself, <button> labels, or hidden elements
+         (so unrevealed widget feedback stays unread until shown).
+       • If the browser has no speech voices, the player disables itself
+         with a friendly message instead of breaking the page.
+-->
+<div id="optima-read-aloud">
+<style>
+    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+    #ora-play:hover:enabled { background: #1B2D5E; }
+    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-status { font-size: 12px; color: #666; }
+    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+
+    var LABEL_PLAY   = "▶️ Listen";
+    var LABEL_PAUSE  = "⏸️ Pause";
+    var LABEL_RESUME = "▶️ Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+
+    var queue = [];        // [{ el, text }] — one entry per sentence
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;  // held to dodge a Chrome garbage-collection bug
+
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+
+    // Walk text nodes, attach each to its nearest block ancestor, split into sentences.
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];   // [{ el, text }] — one entry per block, in reading order
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[”"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+    }
+
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading… " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+
+    // Changing speed mid-read restarts the current sentence at the new rate.
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
+
+
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">ECONOMICS HONORS</div>
+</div>
+
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module</div>
+        <div style="font-size: 17px; color: #0e1c42;">Module 4</div>
+        <div style="font-size: 12px; color: #666;">Government Policy and Economic Stability</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0e1c42;">Lesson 4.01</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Fiscal Policy and Tax Systems</div>
+    </div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Course</div>
+        <div style="font-size: 16px; color: #0e1c42;">Economics Honors</div>
+    </div>
+</div>
+
+<div style="padding: 24px 34px;">
+
+    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 4.01</div>
+        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Fiscal Policy and Tax Systems</div>
+        <div style="font-size: 16px; color: #666;">Lesson</div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">The Fed adjusts interest rates. Congress adjusts something even more direct: your paycheck.</div>
+        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Module 3 was about monetary policy. Module 4 opens with its counterpart: <strong>fiscal policy</strong> &mdash; the government's direct use of taxing and spending to steer the economy.</div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> distinguish expansionary from contractionary fiscal policy with historical examples.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain fiscal policy's three goals: price stability, full employment, sustainable growth.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> classify a tax as progressive, proportional, or regressive.</div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        
+    <div data-gl-box="1" style="background: #E8F6FB; border-left: 5px solid #2196D0; border-radius: 7px; padding: 16px 22px; margin: 0 0 20px 0;">
+        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 6px;">&#128218; GLOSSARY OF SUBJECT VOCABULARY</div>
+        <div style="font-size: 15px; color: #1a2340; line-height: 1.55; margin-bottom: 8px;">A few words in this lesson are worth a look before you read. Each one is bold and underlined in the text. Hover over it for a quick definition, or tap the speaker to hear it said.</div>
+            <div id="g-aggregate-demand" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Aggregate Demand</strong> <span style="color: #6b7a99; font-size: 14px;">/AG-rih-git dih-MAND/</span><button class="gl-speak" type="button" data-say="aggregate demand" aria-label="Hear how to say Aggregate Demand" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The total amount of goods and services that everyone in an economy wants to buy.</div></div>
+            <div id="g-fiscal-policy" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Fiscal Policy</strong> <span style="color: #6b7a99; font-size: 14px;">/FIS-kul POL-ih-see/</span><button class="gl-speak" type="button" data-say="fiscal policy" aria-label="Hear how to say Fiscal Policy" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The government's use of spending and taxes to affect the economy.</div></div>
+            <div id="g-fixed-expense" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Fixed Expense</strong> <span style="color: #6b7a99; font-size: 14px;">/fikst ik-SPENS/</span><button class="gl-speak" type="button" data-say="fixed expense" aria-label="Hear how to say Fixed Expense" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A cost that stays about the same every month, such as rent.</div></div>
+            <div id="g-full-employment" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Full Employment</strong> <span style="color: #6b7a99; font-size: 14px;">/ful em-PLOY-ment/</span><button class="gl-speak" type="button" data-say="full employment" aria-label="Hear how to say Full Employment" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A situation in which nearly everyone who wants a job at the going wage can find one.</div></div>
+            <div id="g-gross-pay" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Gross Pay</strong> <span style="color: #6b7a99; font-size: 14px;">/grohs pay/</span><button class="gl-speak" type="button" data-say="gross pay" aria-label="Hear how to say Gross Pay" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">Total earnings before anything is taken out.</div></div>
+            <div id="g-net-income" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Net Income</strong> <span style="color: #6b7a99; font-size: 14px;">/net IN-kum/</span><button class="gl-speak" type="button" data-say="net income" aria-label="Hear how to say Net Income" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">The money you actually take home after taxes and other deductions.</div></div>
+            <div id="g-progressive-tax" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Progressive Tax</strong> <span style="color: #6b7a99; font-size: 14px;">/pruh-GRES-iv taks/</span><button class="gl-speak" type="button" data-say="progressive tax" aria-label="Hear how to say Progressive Tax" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A tax that takes a higher percentage from people with higher incomes.</div></div>
+            <div id="g-regressive-tax" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Regressive Tax</strong> <span style="color: #6b7a99; font-size: 14px;">/rih-GRES-iv taks/</span><button class="gl-speak" type="button" data-say="regressive tax" aria-label="Hear how to say Regressive Tax" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A tax that takes a larger share of income from people with lower incomes.</div></div>
+            <div id="g-variable-expense" style="padding: 8px 0; border-top: 1px solid #D6E6EC;"><strong style="color: #0E1C42; font-size: 17px;">Variable Expense</strong> <span style="color: #6b7a99; font-size: 14px;">/VAIR-ee-uh-bul ik-SPENS/</span><button class="gl-speak" type="button" data-say="variable expense" aria-label="Hear how to say Variable Expense" title="Hear the pronunciation">&#128266;</button><div style="font-size: 16px; color: #1a2340; line-height: 1.55; margin-top: 2px;">A cost that changes from month to month, such as groceries or entertainment.</div></div>
+    </div>
+<!-- gl-added-m1-m5 -->
+<div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; <a class="gl" href="#g-fiscal-policy" title="fiscal policy: The government's use of spending and taxes to affect the economy. (/FIS-kul POL-ih-see/)"><strong>FISCAL POLICY</strong></a>'S TWO DIRECTIONS</div>
+
+        <div class="optima-widget ow-reflect">
+            <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
+            <div class="widget-question">During a recession, do you think it makes more sense for the government to spend more, or spend less? (No wrong answer.)</div>
+            <div class="widget-options">
+                <button data-response="Spending more during a recession is expansionary fiscal policy &mdash; the government's way of putting purchasing power back into the economy when private demand has collapsed.">&#128181; Spend more, to boost demand</button>
+                <button data-response="Spending less to avoid debt is a real concern, but it's the opposite of what expansionary fiscal policy calls for during a recession &mdash; that tension is exactly the trade-off this lesson explores.">&#128200; Spend less, to avoid debt</button>
+                <button data-response="That instinct for balance is exactly the debate policymakers have every time &mdash; there's no formula that removes the judgment call.">&#9878;&#65039; Depends how severe the recession is</button>
+            </div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+        </div>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Expansionary vs. Contractionary Fiscal Policy</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><a class="gl" href="#g-fiscal-policy" title="fiscal policy: The government's use of spending and taxes to affect the economy. (/FIS-kul POL-ih-see/)"><strong>Fiscal policy</strong></a> works through <strong><a class="gl" href="#g-aggregate-demand" title="aggregate demand: The total amount of goods and services that everyone in an economy wants to buy. (/AG-rih-git dih-MAND/)">aggregate demand</a></strong>: government spending injects purchasing power; taxes remove it. <strong>Expansionary <a class="gl" href="#g-fiscal-policy" title="fiscal policy: The government's use of spending and taxes to affect the economy. (/FIS-kul POL-ih-see/)">fiscal policy</a></strong> (tax cuts, more spending) fights recessions and high unemployment &mdash; FDR's New Deal public-works programs during the Great Depression, or the 2020-2021 COVID-19 <strong>stimulus</strong> checks and Paycheck Protection Program loans, are two examples separated by nearly a century but built on the same logic. <strong>Contractionary <a class="gl" href="#g-fiscal-policy" title="fiscal policy: The government's use of spending and taxes to affect the economy. (/FIS-kul POL-ih-see/)">fiscal policy</a></strong> (higher taxes, less spending) fights inflation when demand outpaces what the economy can produce, as debated during the Vietnam-era spending surge of the late 1960s. Timing is the hard part: acting too late lets a problem worsen; acting too aggressively can trigger the opposite problem.</p>
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">Three Goals of Fiscal Policy</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Price stability keeps inflation and <strong>deflation</strong> both in check. <strong><a class="gl" href="#g-full-employment" title="full employment: A situation in which nearly everyone who wants a job at the going wage can find one. (/ful em-PLOY-ment/)">Full employment</a></strong> doesn't mean zero unemployment; it means nearly everyone who wants a job at the going wage can find one &mdash; the 2009 American Recovery and Reinvestment Act, an $831 billion package after the 2008 financial crisis, aimed directly at this goal. Sustainable growth comes from long-term investment in things the private sector underfunds on its own: the Eisenhower-era interstate highway system reduced transportation costs and spurred <strong>suburbanization</strong> for decades; the same logic applies to education and R&amp;D spending today. The trade-off across all three goals is <strong>public debt</strong> &mdash; borrow too much to fund these goals and risk crowding out private investment; underspend in a crisis and risk a longer recession.</p>
+
+        <div class="optima-widget ow-match">
+            <div class="widget-kicker">&#9889; MATCH IT &middot; POLICY AND PURPOSE</div>
+            <div class="widget-question">Tap a policy on the left, then tap the purpose on the right that it served.</div>
+            <div class="ow-cols"><div class="ow-col ow-left"></div><div class="ow-col ow-right"></div></div>
+            <div class="widget-feedback"></div>
+            <button class="widget-reset">Reset</button>
+            <script type="application/json" class="ow-data">{"pairs":[{"l":"The 2009 recovery package of $831 billion","r":"Full employment: nearly everyone who wants a job can find one."},{"l":"The interstate highway system","r":"Sustainable growth: long-term investment the private sector underfunds."},{"l":"The Vietnam-era spending surge, debated in the late 1960s","r":"Price stability: demand was outpacing what the economy could produce."},{"l":"FDR's New Deal public-works programs","r":"Expansionary policy: more spending to fight a recession."}],"order":[2,3,0,1],"done":"All four matched. Notice that timing is the hard part: the same tools help or hurt depending on when they are used."}</script>
+        </div>
+<!-- ow-added-m1-m5 -->
+
+        <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">How Taxes Are Structured</h3>
+        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Direct taxes (<strong>income tax</strong>, corporate profit tax) are paid straight by the earner. Indirect taxes (<strong>sales tax</strong>, <strong>excise duties</strong>) are <strong>levied</strong> on goods and passed to the consumer at purchase. Separately, taxes vary by <strong>progressivity</strong>: a <strong><a class="gl" href="#g-progressive-tax" title="progressive tax system: A tax that takes a higher percentage from people with higher incomes. (/pruh-GRES-iv taks/)">progressive tax system</a></strong> (the U.S. federal income tax, with rising <strong>tax brackets</strong>) takes a higher percentage from higher earners; a <strong>proportional tax system</strong> (a flat tax) takes the same percentage from everyone; a <strong><a class="gl" href="#g-regressive-tax" title="regressive tax system: A tax that takes a larger share of income from people with lower incomes. (/rih-GRES-iv taks/)">regressive tax system</a></strong> (sales taxes, since everyone pays the same rate regardless of income) ends up taking a bigger bite out of lower incomes relative to what they earn. Most real tax systems, including the U.S., blend all three: progressive federal income tax alongside more regressive state sales and <strong>property taxes</strong>.</p>
+
+        <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 8px; padding: 16px 20px; margin: 16px 0;">
+            <div style="font-size: 14px; color: #0e1c42; line-height: 1.6;"><strong>Historical case:</strong> Reagan-era tax cuts lowered the top marginal income tax rate from 70% in 1981 to 28% by 1986. Supporters credit the cuts with spurring investment; critics point to rising <strong>deficits</strong> and argue the benefits skewed toward the wealthy. Both claims are part of the same ongoing debate over how tax structure trades off growth against fairness.</div>
+        </div>
+
+        <div class="optima-widget ow-select">
+            <div class="widget-kicker">&#9889; TRY IT &middot; CLASSIFY THE TAX</div>
+            <div class="widget-question">Is each tax progressive, proportional, or regressive?</div>
+
+            <div class="widget-row" data-correct="0" data-fb="Right &mdash; rising rates as income rises is the definition of a progressive tax." data-hint="Ask: does the percentage rate go up as income goes up?">
+                <div class="widget-row-prompt">1. A federal income tax with brackets: 10% on the first $10,000, 22% on income above that, and higher rates at higher income levels.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Progressive</button>
+                    <button data-choice="1">Proportional</button>
+                    <button data-choice="2">Regressive</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="2" data-fb="Right &mdash; a flat sales tax rate takes a bigger relative bite out of a lower income, making it regressive in effect." data-hint="Ask: does the tax rate look the same for everyone, but land harder on lower earners as a share of their income?">
+                <div class="widget-row-prompt">2. A 7% sales tax on groceries, paid at the same rate by every shopper regardless of income.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Progressive</button>
+                    <button data-choice="1">Proportional</button>
+                    <button data-choice="2">Regressive</button>
+                </div>
+            </div>
+
+            <div class="widget-row" data-correct="1" data-fb="Right &mdash; the same percentage for every taxpayer, regardless of income, is a proportional (flat) tax." data-hint="Ask: is the rate literally identical for a low earner and a high earner?">
+                <div class="widget-row-prompt">3. A proposed "flat tax" that charges exactly 15% of income no matter how much a person earns.</div>
+                <div class="widget-options">
+                    <button data-choice="0">Regressive</button>
+                    <button data-choice="1">Proportional</button>
+                    <button data-choice="2">Progressive</button>
+                </div>
+            </div>
+
+            <button class="widget-reset">Reset</button>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; KEY VOCABULARY</div>
+        <p style="font-size: 16px; color: #1a2340; line-height: 1.7; margin: 0;">
+        <strong>Fiscal Policy</strong> &mdash; the government's use of taxation and spending to influence the economy.<br>
+        <strong>Disposable Income</strong> &mdash; the money households have left to spend or save after taxes.<br>
+        <strong>Aggregate Demand</strong> &mdash; the total demand for goods and services in an economy at a given price level.<br>
+        <strong>Expansionary / Contractionary Fiscal Policy</strong> &mdash; increasing spending or cutting taxes to stimulate growth, or the reverse to slow an overheating economy.<br>
+        <strong>Stimulus</strong> &mdash; government actions, such as spending or tax cuts, designed to boost activity during a slowdown.<br>
+        <strong>Curb</strong> &mdash; to restrain or control something, such as inflation.<br>
+        <strong>Deflation</strong> &mdash; a sustained decrease in the general price level.<br>
+        <strong>Full Employment</strong> &mdash; a condition where nearly everyone who wants a job at prevailing wages can find one.<br>
+        <strong>Accrue</strong> &mdash; to build up or accumulate over time.<br>
+        <strong>Suburbanization</strong> &mdash; the growth of residential communities outside cities.<br>
+        <strong>Public Debt</strong> &mdash; the total amount a government owes to creditors from borrowing.<br>
+        <strong>Income Tax</strong> &mdash; a direct charge on individual or household earnings.<br>
+        <strong>Levy</strong> &mdash; to impose or collect a tax, fee, or fine.<br>
+        <strong>Sales Tax</strong> &mdash; an indirect charge added to the price of goods and services at purchase.<br>
+        <strong>Excise Duties</strong> &mdash; taxes on specific goods, such as alcohol, tobacco, or gasoline.<br>
+        <strong>Progressivity</strong> &mdash; the degree to which tax rates increase as income rises.<br>
+        <strong>Progressive / Proportional / Regressive Tax System</strong> &mdash; a structure taking a higher percentage from high earners; the same percentage from everyone; or a larger effective share from low earners.<br>
+        <strong>Tax Brackets</strong> &mdash; the income ranges that determine the rate applied in a progressive system.<br>
+        <strong>Property Tax</strong> &mdash; a charge based on the value of land and buildings owned.<br>
+        <strong>Deficit</strong> &mdash; the shortfall when government spending exceeds revenue.<br>
+        <strong>Capital Gains Tax</strong> &mdash; a charge on profit earned from selling assets like stocks or real estate.
+        </p>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+        <div style="display: flex; align-items: flex-start; gap: 14px;">
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div>
+                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Lesson 4.01 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">A short auto-graded check on fiscal policy and tax systems.</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; CARRY THIS FORWARD</div>
+        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Next time you hear about a proposed tax change, ask whether it makes the system more progressive or more regressive. Next lesson looks at what happens when spending consistently outpaces revenue: government debt.</p>
+    </div>
+
+</div>
+
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; ECONOMICS HONORS &middot; Student Lesson Page</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 4.01 &middot; Fiscal Policy and Tax Systems</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function data(w) { return JSON.parse(w.querySelector('script.ow-data').textContent); }
+  function shake(b) { b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 500); }
+
+  document.querySelectorAll('.optima-widget.ow-match').forEach(function (w) {
+    var d = data(w), L = w.querySelector('.ow-left'), R = w.querySelector('.ow-right'), fb = w.querySelector('.widget-feedback');
+    var picked = null, done = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      picked = null; done = 0; L.innerHTML = ''; R.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.pairs.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p.l; b.setAttribute('data-k', i); L.appendChild(b); });
+      d.order.forEach(function (i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.pairs[i].r; b.setAttribute('data-k', i); R.appendChild(b); });
+    }
+    L.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      L.querySelectorAll('button').forEach(function (x) { x.classList.remove('picked'); });
+      b.classList.add('picked'); picked = b;
+    });
+    R.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.classList.contains('done')) return;
+      if (!picked) { say('Pick an item on the left first.'); return; }
+      if (picked.getAttribute('data-k') === b.getAttribute('data-k')) {
+        picked.classList.remove('picked'); picked.classList.add('done'); b.classList.add('done'); picked = null; done++;
+        say(done === d.pairs.length ? d.done : 'That pair fits.');
+      } else {
+        shake(b); say('Not that one. Reread the section above and try another.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.querySelectorAll('.optima-widget.ow-order').forEach(function (w) {
+    var d = data(w), pool = w.querySelector('.ow-pool'), line = w.querySelector('.ow-line'), fb = w.querySelector('.widget-feedback');
+    var next = 0;
+    function say(t) { fb.textContent = t; fb.classList.add('show'); }
+    function build() {
+      next = 0; pool.innerHTML = ''; line.innerHTML = ''; fb.textContent = ''; fb.classList.remove('show');
+      d.shown.forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d.events[n].t; b.setAttribute('data-n', n); pool.appendChild(b); });
+    }
+    pool.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var n = parseInt(b.getAttribute('data-n'), 10);
+      if (n === next) {
+        var li = document.createElement('li'), s = document.createElement('span');
+        s.appendChild(document.createTextNode(d.events[n].t));
+        if (d.events[n].w) { var wh = document.createElement('span'); wh.className = 'ow-when'; wh.textContent = d.events[n].w; s.appendChild(wh); }
+        li.appendChild(s); line.appendChild(li); pool.removeChild(b); next++;
+        if (next >= d.events.length) { say(d.done); } else { fb.classList.remove('show'); }
+      } else {
+        shake(b); say('Not the next one yet. Ask what has to come first.');
+      }
+    });
+    w.querySelector('.widget-reset').addEventListener('click', function () { setTimeout(build, 0); });
+    build();
+  });
+
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('.widget-reset');
+    if (!r) return;
+    var w = r.closest('.optima-widget');
+    if (w) w.querySelectorAll('details.ow-reveal').forEach(function (d) { d.open = false; });
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var say = e.target.closest('.gl-speak');
+    if (!say) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(say.getAttribute('data-say'));
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  });
+})();
+</script>
+</body>
+</html>
