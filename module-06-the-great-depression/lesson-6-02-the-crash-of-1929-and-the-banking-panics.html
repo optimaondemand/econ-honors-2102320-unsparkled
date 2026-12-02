@@ -384,6 +384,38 @@
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">One view focuses on money. Milton Friedman and Anna Schwartz argued that the Fed let the money supply collapse, and that this turned an ordinary recession into a depression. A more recent study by Kris Mitchener and Gary Richardson found that money supply and bank lending fell by more than 30 percent between 1929 and 1932, and that much of the drop followed depositor runs. On this view, the crash was a spark, and the banking collapse was the fire.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Another view focuses on spending and confidence. When households and businesses became afraid, they stopped buying and investing, and an economy that does not spend cannot employ people. You met this argument from John Maynard Keynes in Lesson 5.05. Many economists today combine both views. They see the money collapse and the collapse in spending as one linked disaster.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The honest conclusion is that this is still debated, and we should not pretend otherwise. What nobody debates is the result. According to the Federal Reserve, the Depression hit bottom in March 1933, when the commercial banking system collapsed. Real output, the total amount the country produced, fell by more than a quarter between 1929 and 1933, though the exact figure depends on whose data you use. That is the setting for the next lesson, which asks what life was like at the bottom.</p>
+<style>
+    .ow-sort .ow-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+</style>
+        <div class="optima-widget ow-sort">
+            <div class="widget-kicker">&#9889; SORT IT &middot; EASIER OR HARDER?</div>
+            <div class="widget-question">For each move by the Federal Reserve, decide: did it expand money and credit, or did it make borrowing more expensive?</div>
+            <div class="ow-row" data-ok="1" data-fb="Yes. It also made it easier for banks to borrow and lowered the discount rate." data-hint="Not quite. Buying securities puts reserves into the banking system.">
+                <div class="widget-question">1. In October 1929, the New York Fed bought government securities on the open market.</div>
+                <div class="widget-options">
+                    <button data-i="0">Made borrowing more expensive</button>
+                    <button data-i="1">Expanded money and credit</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <div class="ow-row" data-ok="0" data-fb="Right. That made borrowing more expensive in the middle of a banking crisis." data-hint="Not quite. A higher discount rate makes it cost more for banks to borrow.">
+                <div class="widget-question">2. In early October 1931, the New York Fed raised its discount rate.</div>
+                <div class="widget-options">
+                    <button data-i="0">Made borrowing more expensive</button>
+                    <button data-i="1">Expanded money and credit</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <div class="ow-row" data-ok="1" data-fb="Correct. That was an expansion, though the Fed then reversed course." data-hint="Not quite. Reread the section on whether the Fed&#39;s response was too little, too late.">
+                <div class="widget-question">3. Between April and August of 1932, the Fed bought about $1 billion in government securities.</div>
+                <div class="widget-options">
+                    <button data-i="0">Made borrowing more expensive</button>
+                    <button data-i="1">Expanded money and credit</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <button class="widget-reset">Reset</button>
+        </div>
         <div class="flip-grid">
             <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:16px;color:#0E1C42;">Caldwell and Company</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">A Southern financial company. When its subsidiary the Bank of Tennessee closed in November 1930, fear spread to other banks.</div></div><button class="widget-reset">Reset</button></div>
             <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:16px;color:#0E1C42;">Bank of United States</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">The fourth-largest bank in New York City. Its closing in December 1930 shook trust in banks across the country.</div></div><button class="widget-reset">Reset</button></div>
@@ -516,5 +548,20 @@
 })();
 </script>
 
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.ow-sort .ow-row .widget-options button');
+    if (!b) return;
+    var row = b.closest('.ow-row');
+    var ok = row.getAttribute('data-ok').split(',').indexOf(b.getAttribute('data-i')) >= 0;
+    row.querySelectorAll('.widget-options button').forEach(function (x) { x.classList.remove('right', 'wrong'); });
+    b.classList.add(ok ? 'right' : 'wrong');
+    var f = row.querySelector('.widget-feedback');
+    f.textContent = ok ? row.getAttribute('data-fb') : row.getAttribute('data-hint');
+    f.classList.add('show');
+  });
+})();
+</script>
 </body>
 </html>

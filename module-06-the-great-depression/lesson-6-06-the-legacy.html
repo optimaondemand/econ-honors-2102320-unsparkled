@@ -370,6 +370,50 @@
         <table class="ow-table"><thead><tr><th>Explanation</th><th>The argument</th><th>A caution</th></tr></thead><tbody><tr><td>Money</td><td>The economist Christina Romer found that nearly all the recovery before 1942 came from monetary expansion. Gold flowing into the United States swelled the money supply, which lowered real interest rates and encouraged spending on investment and on durable goods like cars.</td><td>It is one economist's analysis. It does not mean spending did nothing.</td></tr><tr><td>Government spending</td><td>Under the Keynesian view you met in Lesson 5.05, government spending can fill the gap when private spending falls.</td><td>Romer concluded that fiscal policy contributed almost nothing before 1942. Critics at the Levy Institute argue that the usual measures of fiscal effects may understate it.</td></tr><tr><td>War mobilization</td><td>The United States entered World War II in December 1941. Military production and the draft changed the labor market in ways peacetime policy had not.</td><td>This lies mostly after the period Romer studied. It raises the harder question of whether war is a good model for peacetime policy.</td></tr></tbody></table>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Why would gold coming in help? Once the dollar was no longer tied tightly to gold, incoming gold could expand the money supply. More money in the banking system meant banks could lend at lower rates. Lower real interest rates make borrowing to build a factory or buy a car look cheaper. That is the chain Romer describes: money, then interest rates, then spending. You do not have to accept her weights to notice the chain.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The point of the table is not to choose a winner. It is to show you how a careful person holds a question that remains open. You can be confident of what is documented. The recession dates, the money supply, the programs, and the court rulings are all part of the record. You can also be honest that the weights to give each cause remain in dispute.</p>
+<style>
+    .ow-sort .ow-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+</style>
+        <div class="optima-widget ow-sort">
+            <div class="widget-kicker">&#9889; SORT IT &middot; WHICH EXPLANATION?</div>
+            <div class="widget-question">Economists give three main answers to what ended the Depression. Decide which explanation each statement belongs to.</div>
+            <div class="ow-row" data-ok="1" data-fb="Yes. That is the chain Christina Romer describes: money, then interest rates, then spending." data-hint="Not quite. Look for the explanation built on gold and the money supply.">
+                <div class="widget-question">1. Gold flowing into the United States swelled the money supply and lowered real interest rates.</div>
+                <div class="widget-options">
+                    <button data-i="0">War mobilization</button>
+                    <button data-i="1">Money</button>
+                    <button data-i="2">Government spending</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <div class="ow-row" data-ok="2" data-fb="Right. That is the Keynesian view." data-hint="Not quite. Which explanation says the government should fill the gap?">
+                <div class="widget-question">2. Government spending can fill the gap when private spending falls.</div>
+                <div class="widget-options">
+                    <button data-i="0">War mobilization</button>
+                    <button data-i="1">Money</button>
+                    <button data-i="2">Government spending</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <div class="ow-row" data-ok="0" data-fb="Correct. This lies mostly after the period Romer studied." data-hint="Not quite. Which explanation begins with the United States entering World War II?">
+                <div class="widget-question">3. Military production and the draft changed the labor market after December 1941.</div>
+                <div class="widget-options">
+                    <button data-i="0">War mobilization</button>
+                    <button data-i="1">Money</button>
+                    <button data-i="2">Government spending</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <div class="ow-row" data-ok="2" data-fb="Yes. Critics at the Levy Institute argue the usual measures may understate it." data-hint="Not quite. Check the Caution column of the table for what Romer concluded.">
+                <div class="widget-question">4. Romer concluded that this contributed almost nothing before 1942.</div>
+                <div class="widget-options">
+                    <button data-i="0">War mobilization</button>
+                    <button data-i="1">Money</button>
+                    <button data-i="2">Government spending</button>
+                </div>
+                <div class="widget-feedback"></div>
+            </div>
+            <button class="widget-reset">Reset</button>
+        </div>
         <h3 style="font-size: 20px; color: #0e1c42; margin: 18px 0 8px 0;">The Counterfactual Problem</h3>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">To say a policy worked, you need to know what would have happened without it. That is the hard part, because history runs only once. We cannot go back, remove the FDIC, and watch a second 1933. Economists get around this by comparing. They compare one country with another, one region with another, or one year with a similar year. Each comparison has weaknesses, because no two cases are exactly alike.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">So when you read a claim such as "the New Deal ended the Depression" or "the New Deal prolonged it," ask one question first: compared with what? A claim without a comparison is only an opinion. A claim with a careful comparison is the beginning of an argument you can test.</p>
@@ -514,5 +558,20 @@
 })();
 </script>
 
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.ow-sort .ow-row .widget-options button');
+    if (!b) return;
+    var row = b.closest('.ow-row');
+    var ok = row.getAttribute('data-ok').split(',').indexOf(b.getAttribute('data-i')) >= 0;
+    row.querySelectorAll('.widget-options button').forEach(function (x) { x.classList.remove('right', 'wrong'); });
+    b.classList.add(ok ? 'right' : 'wrong');
+    var f = row.querySelector('.widget-feedback');
+    f.textContent = ok ? row.getAttribute('data-fb') : row.getAttribute('data-hint');
+    f.classList.add('show');
+  });
+})();
+</script>
 </body>
 </html>

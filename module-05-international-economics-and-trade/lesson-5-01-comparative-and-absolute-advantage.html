@@ -425,6 +425,20 @@
 
             <button class="widget-reset">Reset</button>
         </div>
+        <div class="flip-grid" style="margin-top: 18px;">
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Absolute advantage</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Producing more of a good with the same resources than another country can. Saudi Arabia's petroleum and Colombia's coffee climate are examples.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Comparative advantage</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Producing a good at a lower opportunity cost than another producer. Portugal is better at both goods, yet it should make wine, where its edge is bigger.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Specialization</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Focusing on the work you do best and trading for the rest. Japan imports its oil and raw materials and trades cars and electronics for them.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Interdependence</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Mutual reliance between countries. A smartphone draws on Taiwan's chip design, South Korea's screens, U.S. software, and Chinese assembly.</div></div></div>
+        </div>
+<style>
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .flip-grid { grid-template-columns: 1fr; } }
+</style>
     </div>
 
     <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -549,6 +563,14 @@
       u.rate = 0.85;
       window.speechSynthesis.speak(u);
     }
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); }
   });
 })();
 </script>

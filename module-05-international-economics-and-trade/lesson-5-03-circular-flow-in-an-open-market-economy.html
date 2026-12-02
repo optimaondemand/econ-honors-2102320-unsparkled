@@ -451,6 +451,20 @@
 
             <button class="widget-reset">Reset</button>
         </div>
+        <div class="flip-grid" style="margin-top: 18px;">
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Factor market</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Where households sell land, labor, capital, and entrepreneurship to firms, and earn wages, rent, interest, and profit in return.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Product market</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Where households spend the income they earned to buy the goods and services that firms produce.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Financial institutions</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">The connector. Banks collect household savings and channel them to firms and governments that need capital.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Exchange rate</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">The price of one country's money in terms of another's. With trade policy, it shapes how large the trade flows are and which way they run.</div></div></div>
+        </div>
+<style>
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .flip-grid { grid-template-columns: 1fr; } }
+</style>
     </div>
 
     <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -625,6 +639,14 @@
       u.rate = 0.85;
       window.speechSynthesis.speak(u);
     }
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); }
   });
 })();
 </script>

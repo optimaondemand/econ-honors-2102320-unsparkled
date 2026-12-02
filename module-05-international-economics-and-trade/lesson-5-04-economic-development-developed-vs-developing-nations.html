@@ -444,6 +444,20 @@
 
             <button class="widget-reset">Reset</button>
         </div>
+        <div class="flip-grid" style="margin-top: 18px;">
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Property rights</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">The ability to own, use, and benefit from what you build, with real legal protection against seizure. Secure rights make investing worth the risk.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Human capital</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Education and public health. Developed nations have near-universal quality schooling. Uneven schooling and weak health systems hamper productivity elsewhere.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Commodity dependence</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Relying on a few raw materials for export earnings. Revenue swings with world prices, which leaves a developing economy exposed to outside shocks.</div></div></div>
+            <div class="optima-widget"><div class="widget-kicker">&#9889; TAP TO REVEAL</div><div class="ow-flip" tabindex="0"><div class="ow-flip-front" style="font-size:17px;color:#0E1C42;">Dutch disease</div><div class="ow-flip-back" style="font-size:14px;line-height:1.5;">When a resource boom drives up a country's currency value and harms its other industries. Bangladesh and Rwanda show progress is possible without abundant resources.</div></div></div>
+        </div>
+<style>
+    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .ow-flip.flipped .ow-flip-front { display: none; }
+    .ow-flip.flipped .ow-flip-back { display: block; }
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .flip-grid { grid-template-columns: 1fr; } }
+</style>
     </div>
 
     <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -622,6 +636,14 @@
       u.rate = 0.85;
       window.speechSynthesis.speak(u);
     }
+  });
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); }
   });
 })();
 </script>
